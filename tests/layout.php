@@ -24,6 +24,7 @@ $label = 'Навигация & "Модули"';
 $layout = ProbgAdminLayout::decorate($native, $label);
 $header = $layout['header'];
 check(strpos($header, 'probg-admin-shell') !== false, 'Create layout shell');
+check(strpos($header, 'probg-admin-mobile-ready') !== false, 'Mobile header marker');
 check(strpos($header, 'probg-admin-sidebar') < strpos($header, 'probg-admin-container'), 'Sidebar before content');
 check(strpos($header, '{ADMIN_NAVIGATION=no-main}') > strpos($header, '<nav aria-label='), 'Move native navigation to sidebar');
 check(strpos($header, '{ADMIN_NAVIGATION=enav_logout}') < strpos($header, 'probg-admin-shell'), 'Account navigation remains in header');
@@ -39,6 +40,7 @@ check(strpos(ProbgAdminLayout::decorate($flex, 'Navigation')['header'], 'probg-a
 
 $disabled = ProbgAdminLayout::decorate($native, 'Navigation', false);
 check(strpos($disabled['header'], 'probg-admin-shell') === false, 'Special page retains native layout');
+check(strpos($disabled['header'], 'probg-admin-mobile-ready') === false, 'Special pages keep native header');
 check(shortcodes($disabled['header']) === shortcodes($native['header']), 'Special page keeps navigation');
 check(strpos($disabled['footer'], '/.probg-admin-shell') === false, 'No unmatched closing wrapper');
 
@@ -46,6 +48,7 @@ $unknown = $native;
 $unknown['header'] = str_replace('admin-container container-fluid', 'upstream-new-container', $unknown['header']);
 $unknownLayout = ProbgAdminLayout::decorate($unknown, 'Navigation');
 check(strpos($unknownLayout['header'], 'probg-admin-sidebar') === false, 'Fail closed on incompatible upstream markup');
+check(strpos($unknownLayout['header'], 'probg-admin-mobile-ready') === false, 'Unknown markup keeps native header');
 check(shortcodes($unknownLayout['header']) === shortcodes($unknown['header']), 'Never lose navigation on fallback');
 check(strpos($unknownLayout['footer'], '/.probg-admin-shell') === false, 'Fallback footer stays balanced');
 check(ProbgAdminLayout::decorate(array('nav' => array()), 'Navigation') === array('nav' => array()), 'Missing templates remain untouched');
