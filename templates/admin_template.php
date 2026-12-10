@@ -18,3 +18,12 @@ $probgAllowSidebar = !(defined('e_IFRAME') && e_IFRAME)
 
 $ADMIN_TEMPLATE = ProbgAdminLayout::decorate($ADMIN_TEMPLATE, $probgNavLabel, $probgAllowSidebar);
 unset($probgNavLabel, $probgAllowSidebar);
+
+// The native modal is outside the admin content wrapper; give it its own scope.
+if (isset($ADMIN_TEMPLATE['modal']) && is_string($ADMIN_TEMPLATE['modal'])) {
+    $ADMIN_TEMPLATE['modal'] = str_replace(
+        'id="uiModal" class="modal fade"',
+        'id="uiModal" class="modal fade probg-admin-modal"',
+        $ADMIN_TEMPLATE['modal']
+    );
+}

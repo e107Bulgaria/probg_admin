@@ -55,7 +55,9 @@ check(strpos($ADMIN_TEMPLATE['header'], 'probg-admin-navbar') !== false, 'Header
 check(strpos($ADMIN_TEMPLATE['header'], 'probg-admin-container') !== false, 'Container marker');
 check(strpos($ADMIN_TEMPLATE['header'], '{ADMIN_MENU}') !== false, 'Keep native menu shortcode');
 check(strpos($ADMIN_TEMPLATE['footer'], '{ADMIN_SITEINFO=build}') !== false, 'Keep native build shortcode');
-check(isset($ADMIN_TEMPLATE['modal'], $ADMIN_TEMPLATE['nav']), 'Keep non-overridden template keys');
+check(isset($ADMIN_TEMPLATE['modal'], $ADMIN_TEMPLATE['nav']), 'Keep native template keys');
+check(strpos($ADMIN_TEMPLATE['modal'], 'modal fade probg-admin-modal') !== false, 'Scope native modal styling');
+check(strpos($ADMIN_TEMPLATE['modal'], 'data-dismiss="modal"') !== false, 'Preserve native modal dismissal');
 
 $xml = simplexml_load_file($root . '/theme.xml');
 check($xml !== false, 'Valid manifest');
