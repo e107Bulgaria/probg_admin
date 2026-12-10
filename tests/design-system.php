@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Static token and scope checks. Browser rendering is a separate manual gate.
 $css = file_get_contents(dirname(__DIR__) . '/assets/css/admin.css');
 
