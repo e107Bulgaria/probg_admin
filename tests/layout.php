@@ -62,3 +62,11 @@ check(shortcodes($scheme['header']) === shortcodes($layout['header']), 'Scheme p
 check(ProbgAdminColorScheme::decorate($scheme, false) === $scheme, 'Idempotent selector');
 check(ProbgAdminColorScheme::decorate($disabled, false) === $disabled, 'Unknown layout unchanged');
 check(strpos(ProbgAdminColorScheme::decorate($layout, false)['header'], 'Color scheme') !== false, 'English label');
+
+check(strpos($header,'href="#probg-admin-main"') !== false, 'Keyboard bypass link');
+check(substr_count($header,'id="probg-admin-main"') === 1, 'Unique focusable main landmark');
+check(strpos($disabled['header'],'probg-admin-skip') === false, 'No bypass for native fallback layout');
+check(ProbgAdminLayout::decorate($layout, 'Navigation') === $layout, 'Layout is idempotent');
+$duplicate = $native;
+$duplicate['header'] .= '<div class="admin-main-content">';
+check(strpos(ProbgAdminLayout::decorate($duplicate, 'Navigation')['header'], 'probg-admin-skip') === false, 'Ambiguous target does not get bypass');
