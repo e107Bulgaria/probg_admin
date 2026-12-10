@@ -58,3 +58,6 @@ Automated synthetic fixtures at 360, 390, 768 and 1440 CSS pixels in Chromium an
 - Save each valid field and reload; confirm only the independent branding preference row changes, including when frontend theme is different.
 - Test local PNG/JPEG/WebP logo, missing file, unsafe names, contrast rejection, unsupported URL, reset to defaults, long BG/EN labels, mobile layout and both color modes.
 - Verify browser preference overrides site default. Test real e107 preference persistence, cache refresh, and no leakage into frontend. The automated tests are isolated and do not boot e107 or use its database.
+
+## Stage 8 — modules
+Follow [module integration](MODULE-INTEGRATION.md). Synthetic browser tests cover common legacy CSS, iframe styling, native form payload and frontend scope. All installed-CMS acceptance scenarios are pending.
