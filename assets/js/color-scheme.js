@@ -5,15 +5,22 @@
     var root = document.documentElement;
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     var preference = 'system';
+    var explicit = false;
+    function defaultScheme() {
+        var element = document.querySelector('[data-probg-default-scheme]');
+        var value = element && element.getAttribute('data-probg-default-scheme');
+        return valid(value) ? value : 'system';
+    }
     function valid(value) {
         return value === 'light' || value === 'dark' || value === 'system';
     }
     try {
         var saved = window.localStorage.getItem(key);
-        if (valid(saved)) preference = saved;
+        if (valid(saved)) { preference = saved; explicit = true; }
     } catch (error) { /* Storage can be blocked; use in-page state. */ }
 
     function apply() {
+        if (!explicit) preference = defaultScheme();
         var resolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
         root.setAttribute('data-probg-admin-scheme', resolved);
         root.setAttribute('data-probg-admin-preference', preference);
@@ -33,6 +40,7 @@
         var select = event.target;
         if (!select.matches || !select.matches('[data-probg-scheme-select]') || !valid(select.value)) return;
         preference = select.value;
+        explicit = true;
         try { window.localStorage.setItem(key, preference); } catch (error) { /* Keep in-page preference. */ }
         apply();
     });
@@ -40,7 +48,8 @@
     else if (media.addListener) media.addListener(onMediaChange);
     window.addEventListener('storage', function (event) {
         if (event.key !== key && event.key !== null) return;
-        preference = valid(event.newValue) ? event.newValue : 'system';
+        explicit = valid(event.newValue);
+        preference = explicit ? event.newValue : defaultScheme();
         apply();
     });
 }());
