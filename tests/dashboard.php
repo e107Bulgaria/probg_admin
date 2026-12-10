@@ -8,6 +8,7 @@ interface e_theme_render {
 }
 class e107 {
     public static function css($type, $path) {}
+    public static function js($type, $path, $parm = null, $zone = null) {}
 }
 require dirname(__DIR__) . '/admin_theme.php';
 
