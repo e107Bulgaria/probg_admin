@@ -54,9 +54,7 @@ final class ProbgAdminBranding
         }
         $logo = self::stringValue($input['logo'] ?? '');
         // Only a raster file inside the dedicated theme directory; no uploads.
-        if (preg_match('/^[a-z0-9][a-z0-9_-]{0,80}\.(png|jpe?g|webp)$/iD', $logo)
-            && is_file(dirname(__DIR__) . '/assets/images/branding/' . $logo)
-            && !is_link(dirname(__DIR__) . '/assets/images/branding/' . $logo)) {
+        if (self::validLogo($logo)) {
             $d['logo'] = $logo;
         }
         $d['primary'] = self::color($input['primary'] ?? null, $d['primary'], true);
@@ -74,6 +72,24 @@ final class ProbgAdminBranding
             $d['support'] = $support;
         }
         return $d;
+    }
+
+    public static function validLogo($name, $directory = null)
+    {
+        if (!is_string($name) || !preg_match('/^[a-z0-9][a-z0-9_-]{0,80}\.(png|jpe?g|webp)$/iD', $name)) return false;
+        $directory = $directory ?? dirname(__DIR__) . '/assets/images/branding';
+        $base = realpath($directory);
+        if ($base === false || is_link($directory)) return false;
+        $path = $directory . '/' . $name;
+        $real = realpath($path);
+        if ($real === false || dirname($real) !== $base || is_link($path) || !is_file($real) || !is_readable($real)) return false;
+        $size = filesize($real);
+        if ($size === false || $size < 1 || $size > 2 * 1024 * 1024) return false;
+        $info = @getimagesize($real);
+        $types = array('png'=>IMAGETYPE_PNG, 'jpg'=>IMAGETYPE_JPEG, 'jpeg'=>IMAGETYPE_JPEG, 'webp'=>IMAGETYPE_WEBP);
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        return is_array($info) && $info[2] === $types[$ext]
+            && $info[0] > 0 && $info[1] > 0 && $info[0] <= 2048 && $info[1] <= 2048;
     }
 
     public static function config()
