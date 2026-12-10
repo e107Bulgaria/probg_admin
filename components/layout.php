@@ -1,0 +1,51 @@
+<?php
+/**
+ * Admin layout composition; preserves upstream navigation and permission logic.
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+if (!defined('e107_INIT')) {
+    exit;
+}
+
+final class ProbgAdminLayout
+{
+    public static function decorate(array $templates, $label, $allowSidebar = true)
+    {
+        if (!isset($templates['header'], $templates['footer'])
+            || !is_string($templates['header']) || !is_string($templates['footer'])) {
+            return $templates;
+        }
+
+        $header = str_replace(
+            array('class="navbar navbar-default navbar-fixed-top"', 'class="admin-container container-fluid'),
+            array('class="navbar navbar-default navbar-fixed-top probg-admin-navbar"', 'class="admin-container container-fluid probg-admin-container'),
+            $templates['header']
+        );
+        $footer = str_replace('class="admin-build"', 'class="admin-build probg-admin-build"', $templates['footer']);
+
+        $navigation = '{ADMIN_NAVIGATION=no-main}';
+        $container = '<div class="admin-container container-fluid probg-admin-container';
+        // Never discard navigation on an unfamiliar upstream template.
+        // Keep the native menu-manager and iframe layouts intact.
+        if ($allowSidebar && substr_count($header, $navigation) === 1
+            && substr_count($header, $container) === 1
+            && strpos($header, 'probg-admin-navbar') !== false
+            && strpos($footer, 'probg-admin-build') !== false) {
+            $label = htmlspecialchars((string) $label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            $sidebar = '<div class="probg-admin-shell">'
+                . '<aside class="probg-admin-sidebar hidden-print">'
+                . '<details class="probg-admin-sidebar-menu" open>'
+                . '<summary>' . $label . '</summary>'
+                . '<nav aria-label="' . $label . '">' . $navigation . '</nav>'
+                . '</details></aside>';
+
+            $header = str_replace($navigation, '', $header);
+            $header = str_replace($container, $sidebar . $container, $header);
+            $footer .= '</div><!-- /.probg-admin-shell -->';
+        }
+
+        $templates['header'] = $header;
+        $templates['footer'] = $footer;
+        return $templates;
+    }
+}

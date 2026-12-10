@@ -12,3 +12,11 @@
 - Провери модули Services, Team, Estate, Reviews, Courses, Signals и други налични модули.
 - Провери на PHP 8.3 и 8.4, Chrome/Firefox/Safari и мобилен viewport; без PHP warnings, JS errors и хоризонтален overflow извън таблиците.
 - Върни bootstrap3 от Theme Manager, провери публичния сайт и изчисти кеша. Ако админът е недостъпен, използвай резервно копие на конфигурацията/базата или временно преименувай папката само след проверка, че build-ът има автоматичен fallback към bootstrap3; не променяй core файлове.
+
+## Stage 2 — layout
+- Desktop (1200px+): global vertical navigation on the left, native content and module-specific sidebar on the right.
+- Tablet/mobile: global menu above content; keyboard and touch open/close of summary and native category dropdowns. Header account controls, update notifications, language and logout remain accessible.
+- Test admin_navbar_labels both enabled and disabled; category names should be legible and not duplicated.
+- Test menu with many plugin entries, oversized dropdowns, non-main administrators, active categories, tab navigation and submenu links.
+- Check normal and flexpanel dashboard, Menu Manager (native layout), popup/iframe (native layout), printing and narrow tables. No duplicate or missing shortcode output.
+- Visual tests are pending on the actual CMS.

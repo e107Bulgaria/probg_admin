@@ -59,3 +59,150 @@
         overflow-x: auto;
     }
 }
+
+/* Stage 2: global navigation shell. Local module panels retain native classes. */
+.probg-admin-shell {
+    --pbg-shell-border: #dce3ed;
+    --pbg-shell-text: #243248;
+    --pbg-shell-primary: #2355a6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 0 12px 16px;
+}
+.probg-admin-shell > .probg-admin-container {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border-radius: 8px;
+}
+.probg-admin-sidebar {
+    min-width: 0;
+    background: #fff;
+    color: var(--pbg-shell-text);
+    border: 1px solid var(--pbg-shell-border);
+    border-radius: 8px;
+}
+.probg-admin-sidebar-menu > summary {
+    cursor: pointer;
+    padding: 12px 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.probg-admin-sidebar-menu[open] > summary {
+    border-bottom: 1px solid var(--pbg-shell-border);
+}
+.probg-admin-sidebar nav {
+    padding: 8px;
+}
+/* e107 uses the same nav template for header shortcuts and main navigation.
+   Scope all layout overrides to the relocated global menu. */
+.probg-admin-sidebar ul.nav-admin.navbar-nav {
+    float: none !important;
+    display: block;
+    margin: 0;
+    width: 100%;
+    border: 0;
+}
+.probg-admin-sidebar ul.nav-admin.navbar-nav > li {
+    float: none;
+    display: block;
+    width: 100%;
+}
+.probg-admin-sidebar ul.nav-admin.navbar-nav > li > a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 5px;
+    color: var(--pbg-shell-text);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.probg-admin-sidebar .navbar-admin-button .hidenavsmall {
+    display: inline !important;
+}
+.probg-admin-sidebar .navbar-admin-button .hidenavsmall:empty {
+    display: none !important;
+}
+/* Native admin preference may supply the category name only via title. */
+.probg-admin-sidebar ul.nav-admin a.navbar-admin-button[title]:not([title=""]):after {
+    content: attr(title) !important;
+    display: inline;
+    position: static;
+    color: inherit;
+    white-space: normal;
+}
+.probg-admin-sidebar ul.nav-admin a.navbar-admin-button:hover,
+.probg-admin-sidebar ul.nav-admin a.navbar-admin-button:focus,
+.probg-admin-sidebar ul.nav-admin li.active > a.navbar-admin-button,
+.probg-admin-sidebar ul.nav-admin li.open > a.navbar-admin-button {
+    background: #e8effb;
+    color: #19427f;
+}
+.probg-admin-sidebar ul.nav-admin .dropdown-menu,
+.probg-admin-sidebar ul.nav-admin .dropdown-menu.oversized {
+    position: static;
+    float: none;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: none;
+    margin: 3px 0 6px;
+    padding: 4px 0;
+    background: #f5f7fb;
+    border: 0;
+    box-shadow: none;
+}
+.probg-admin-sidebar ul.nav-admin .dropdown-menu > li,
+.probg-admin-sidebar ul.nav-admin .dropdown-menu.oversized > li {
+    float: none;
+    width: 100%;
+}
+.probg-admin-sidebar ul.nav-admin .dropdown-menu > li > a {
+    padding: 9px 12px;
+    border: 0;
+    color: var(--pbg-shell-text);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.probg-admin-sidebar ul.nav-admin .dropdown-menu > li > a:hover,
+.probg-admin-sidebar ul.nav-admin .dropdown-menu > li > a:focus,
+.probg-admin-sidebar ul.nav-admin .dropdown-menu > li.active > a {
+    background: #e8effb;
+    color: #19427f;
+}
+.probg-admin-sidebar summary:focus-visible,
+.probg-admin-sidebar a:focus-visible {
+    outline: 2px solid var(--pbg-shell-primary);
+    outline-offset: -2px;
+}
+.probg-admin-navbar .navbar-header {
+    max-width: 100%;
+}
+.probg-admin-navbar .navbar-toggle {
+    border-color: #bcc9da;
+}
+.probg-admin-navbar .navbar-toggle .icon-bar {
+    background: #243248;
+}
+.probg-admin-container .probg-admin-build {
+    padding: 12px 0;
+    border-top: 1px solid var(--pbg-admin-border);
+}
+@media (min-width: 1200px) {
+    .probg-admin-shell {
+        grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+        gap: 16px;
+        padding-inline: 16px;
+    }
+}
+@media print {
+    .probg-admin-shell {
+        display: block;
+        padding: 0;
+    }
+}

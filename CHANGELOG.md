@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-dev — 2026-12-10
+- Responsive global navigation sidebar with native dropdown behavior and keyboard-operable disclosure.
+- Preserve native top-bar actions, local module menus, modal templates and all shortcodes.
+- Fallback to native layout on Menu Manager, iframe or incompatible template markup.
+- Layout contract tests for standard, flexpanel and fallback layouts.
+
 ## 0.1.0-dev — 2026-12-10
 - Initial standalone admin theme manifest and discovery marker.
 - Native Bootstrap 3 render contract and core-backed admin template override.
