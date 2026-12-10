@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Template contract test with structural fixture; no real e107 boot.
 define('e107_INIT', true);
 require dirname(__DIR__) . '/components/layout.php';
