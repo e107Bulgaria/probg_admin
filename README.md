@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.5.0-dev / Stage 5 mobile admin. Not for production.
+**Status:** 0.6.0-dev / Stage 6 color schemes. Not for production.
 
 ## Requirements
 
@@ -38,6 +38,10 @@ The normal admin home supports native infopanel and flexpanel widgets, personali
 ## Mobile administration
 
 The mobile-ready layout uses a normal-flow header on narrower screens, stacked navigation and module panels, local table scrolling, wrapping filters and native modal sizing. No runtime JS or DOM reparenting is added. Browser fixture checks exercise Chromium and WebKit; see [mobile testing](docs/TESTING.md) for the installed-CMS gate.
+
+## Color schemes
+
+The administrative sidebar offers System, Light and Dark. System follows the operating-system/browser preference. Explicit selection is stored in localStorage per origin and browser, not in an e107 account or database. It may be shared by administrators using the same browser profile. With storage blocked, changes apply for the current page; without JavaScript, the light skin remains usable. The local script is registered only by the admin renderer. Special iframe and fallback layouts do not add a selector; third-party editor/dialog colors still need integration testing.
 
 ## Development
 
