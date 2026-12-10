@@ -39,6 +39,8 @@ final class ProbgAdminLayout
                 . '<nav aria-label="' . $label . '">' . $navigation . '</nav>'
                 . '</details></aside>';
 
+            // Only enable responsive header changes after successful menu relocation.
+            $header = str_replace('probg-admin-navbar"', 'probg-admin-navbar probg-admin-mobile-ready"', $header);
             $header = str_replace($navigation, '', $header);
             $header = str_replace($container, $sidebar . $container, $header);
             $footer .= '</div><!-- /.probg-admin-shell -->';
