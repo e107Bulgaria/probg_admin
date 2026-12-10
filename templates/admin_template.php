@@ -46,3 +46,13 @@ if (!(defined('e_IFRAME') && e_IFRAME)) {
         defined('e_LANGUAGE') && e_LANGUAGE === 'Bulgarian'
     );
 }
+
+// Decorate only authenticated, supported layouts after the scheme selector.
+require_once dirname(__DIR__) . '/components/branding.php';
+if (defined('ADMIN') && ADMIN && !(defined('e_IFRAME') && e_IFRAME)) {
+    $ADMIN_TEMPLATE = ProbgAdminBranding::decorate(
+        $ADMIN_TEMPLATE, ProbgAdminBranding::read(), e_THEME_ABS . 'probg_admin/',
+        ProbgAdminBranding::canManage(ADMIN, getperms('0'), (bool) e107::getUser()->getSessionDataAs()),
+        defined('e_LANGUAGE') && e_LANGUAGE === 'Bulgarian'
+    );
+}
