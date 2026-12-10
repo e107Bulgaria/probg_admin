@@ -1009,3 +1009,61 @@ html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.
 html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.danger > :is(td,th) { background: var(--pbg-dark-danger-bg); }
 html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.warning > :is(td,th) { background: var(--pbg-dark-warning-bg); }
 html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.info > :is(td,th) { background: var(--pbg-dark-info-bg); }
+
+/* Stage 7 — validated site branding, independent of public theme. */
+.probg-admin-sidebar .probg-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 2px solid var(--pbg-brand-secondary, var(--pbg-admin-border));
+}
+.probg-brand-name {
+    font-weight: 600;
+    color: var(--pbg-admin-text);
+    overflow-wrap: anywhere;
+}
+.probg-brand-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+.probg-brand-links {
+    display: grid;
+    gap: 4px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--pbg-admin-border);
+}
+.probg-brand-links .probg-brand-link {
+    color: var(--pbg-admin-link);
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+}
+.probg-admin-container,
+.probg-admin-modal {
+    font-size: var(--pbg-brand-font, var(--pbg-admin-font-size));
+}
+:is(.probg-admin-container,.probg-admin-modal) .btn-primary {
+    background-color: var(--pbg-brand-primary,var(--pbg-admin-primary));
+    border-color: var(--pbg-brand-primary,var(--pbg-admin-primary));
+    color: #fff;
+}
+:is(.probg-admin-container,.probg-admin-modal) .btn-primary:hover,
+:is(.probg-admin-container,.probg-admin-modal) .btn-primary:focus {
+    background-color: var(--pbg-admin-primary-hover);
+    border-color: var(--pbg-admin-primary-hover);
+    background-color: color-mix(in srgb,var(--pbg-brand-primary,var(--pbg-admin-primary)) 78%,#000);
+    border-color: color-mix(in srgb,var(--pbg-brand-primary,var(--pbg-admin-primary)) 78%,#000);
+}
+@media (min-width: 1200px) {
+    .probg-admin-shell {
+        grid-template-columns: minmax(220px,var(--pbg-brand-sidebar,250px)) minmax(0,1fr);
+    }
+}
+@media (max-width: 767px) {
+    .probg-brand-links .probg-brand-link { min-height: 44px; }
+}
