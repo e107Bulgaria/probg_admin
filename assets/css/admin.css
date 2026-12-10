@@ -4,6 +4,9 @@
 .probg-admin-shell,
 .probg-admin-modal {
     --pbg-admin-primary-hover: #19427f;
+    --pbg-admin-link: #2355a6;
+    --pbg-admin-link-hover: #19427f;
+    --pbg-admin-on-primary: #ffffff;
     --pbg-admin-muted: #526179;
     --pbg-admin-control-border: #8394aa;
     --pbg-admin-subtle: #f5f7fb;
@@ -47,15 +50,15 @@
 }
 .probg-admin-container .btn-primary:hover,
 .probg-admin-container .btn-primary:focus {
-    background-color: #19427f;
-    border-color: #19427f;
+    background-color: var(--pbg-admin-link-hover);
+    border-color: var(--pbg-admin-link-hover);
     color: #fff;
 }
 .probg-admin-container a:focus-visible,
 .probg-admin-container button:focus-visible,
 .probg-admin-navbar a:focus-visible,
 .probg-admin-navbar button:focus-visible {
-    outline: 2px solid #2355a6;
+    outline: 2px solid var(--pbg-admin-link);
     outline-offset: 2px;
 }
 .probg-admin-container .form-control,
@@ -63,7 +66,7 @@
     border-radius: 5px;
 }
 .probg-admin-container .probg-admin-build {
-    color: #526179;
+    color: var(--pbg-admin-muted);
 }
 @media (max-width: 767px) {
     .probg-admin-container .admin-main-content {
@@ -93,7 +96,7 @@
 }
 .probg-admin-sidebar {
     min-width: 0;
-    background: #fff;
+    background: var(--pbg-admin-surface);
     color: var(--pbg-shell-text);
     border: 1px solid var(--pbg-shell-border);
     border-radius: 8px;
@@ -154,8 +157,8 @@
 .probg-admin-sidebar ul.nav-admin a.navbar-admin-button:focus,
 .probg-admin-sidebar ul.nav-admin li.active > a.navbar-admin-button,
 .probg-admin-sidebar ul.nav-admin li.open > a.navbar-admin-button {
-    background: #e8effb;
-    color: #19427f;
+    background: var(--pbg-admin-active);
+    color: var(--pbg-admin-link-hover);
 }
 .probg-admin-sidebar ul.nav-admin .dropdown-menu,
 .probg-admin-sidebar ul.nav-admin .dropdown-menu.oversized {
@@ -167,7 +170,7 @@
     max-height: none;
     margin: 3px 0 6px;
     padding: 4px 0;
-    background: #f5f7fb;
+    background: var(--pbg-admin-subtle);
     border: 0;
     box-shadow: none;
 }
@@ -186,8 +189,8 @@
 .probg-admin-sidebar ul.nav-admin .dropdown-menu > li > a:hover,
 .probg-admin-sidebar ul.nav-admin .dropdown-menu > li > a:focus,
 .probg-admin-sidebar ul.nav-admin .dropdown-menu > li.active > a {
-    background: #e8effb;
-    color: #19427f;
+    background: var(--pbg-admin-active);
+    color: var(--pbg-admin-link-hover);
 }
 .probg-admin-sidebar summary:focus-visible,
 .probg-admin-sidebar a:focus-visible {
@@ -201,7 +204,7 @@
     border-color: #bcc9da;
 }
 .probg-admin-navbar .navbar-toggle .icon-bar {
-    background: #243248;
+    background: var(--pbg-admin-text);
 }
 .probg-admin-container .probg-admin-build {
     padding: 12px 0;
@@ -856,4 +859,144 @@
         min-height: 0;
         max-width: 100%;
     }
+}
+
+/* Stage 6 — color preference. Light remains the no-JavaScript fallback. */
+.probg-admin-sidebar .probg-scheme-control {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--pbg-admin-border);
+}
+.probg-admin-sidebar .probg-scheme-control[hidden] {
+    display: none;
+}
+.probg-scheme-control label {
+    display: block;
+    font-size: 12px;
+    color: var(--pbg-admin-muted);
+    margin-bottom: 5px;
+}
+.probg-scheme-control select {
+    width: 100%;
+    min-height: 36px;
+    background: var(--pbg-admin-surface);
+    color: var(--pbg-admin-text);
+    border: 1px solid var(--pbg-admin-control-border);
+    border-radius: var(--pbg-admin-control-radius);
+    padding: 5px 8px;
+}
+.probg-scheme-control select:focus-visible {
+    outline: 2px solid var(--pbg-admin-link);
+    outline-offset: 2px;
+}
+
+/* DARK TOKENS: keep action fills dark enough for white labels. */
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-navbar,.probg-admin-shell,.probg-admin-modal) {
+    color-scheme: dark;
+    --pbg-admin-primary: #2355a6;
+    --pbg-admin-primary-hover: #19427f;
+    --pbg-admin-link: #93c5fd;
+    --pbg-admin-link-hover: #bfdbfe;
+    --pbg-admin-text: #e5edf8;
+    --pbg-admin-muted: #b6c4d7;
+    --pbg-admin-surface: #182332;
+    --pbg-admin-bg: #101923;
+    --pbg-admin-subtle: #202e40;
+    --pbg-admin-active: #273c56;
+    --pbg-admin-border: #41536a;
+    --pbg-admin-control-border: #8294aa;
+    --pbg-admin-success: #166534;
+    --pbg-admin-danger: #a32135;
+    --pbg-admin-warning: #80540b;
+    --pbg-admin-info: #075985;
+    --pbg-dark-success-text: #bbf7d0;
+    --pbg-dark-danger-text: #fecdd3;
+    --pbg-dark-warning-text: #fde68a;
+    --pbg-dark-info-text: #bae6fd;
+    --pbg-dark-success-bg: #193d2b;
+    --pbg-dark-danger-bg: #49232d;
+    --pbg-dark-warning-bg: #45351b;
+    --pbg-dark-info-bg: #19364a;
+}
+html[data-probg-admin-scheme="dark"] body:has(.probg-admin-container) {
+    background: #101923;
+    color: #e5edf8;
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-navbar.navbar-default :is(.navbar-brand,.navbar-nav > li > a) {
+    color: var(--pbg-admin-text);
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-navbar.navbar-default .navbar-nav > :is(.active,.open) > a,
+html[data-probg-admin-scheme="dark"] .probg-admin-navbar.navbar-default .navbar-nav > li > a:hover {
+    background: var(--pbg-admin-active);
+    color: var(--pbg-admin-link-hover);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-navbar,.probg-admin-container,.probg-admin-modal) .dropdown-menu {
+    background: var(--pbg-admin-surface);
+    border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-navbar,.probg-admin-container,.probg-admin-modal) .dropdown-menu > li > a {
+    color: var(--pbg-admin-text);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-navbar,.probg-admin-container,.probg-admin-modal) .dropdown-menu > li > a:hover,
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-navbar,.probg-admin-container,.probg-admin-modal) .dropdown-menu > li > a:focus {
+    color: var(--pbg-admin-link-hover);
+    background: var(--pbg-admin-active);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) a:not(.btn):not(.label):not(.badge) {
+    color: var(--pbg-admin-link);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) a:not(.btn):hover {
+    color: var(--pbg-admin-link-hover);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) :is(.well,.list-group-item,.thumbnail,.panel-body,.panel-footer) {
+    background: var(--pbg-admin-surface);
+    color: var(--pbg-admin-text);
+    border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) :is(.text-muted,.muted,.help-block) {
+    color: var(--pbg-admin-muted);
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-container .nav-tabs > li.active > a {
+    color: var(--pbg-admin-link);
+    background: var(--pbg-admin-surface);
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-container .pagination > li:not(.active) > :is(a,span) {
+    background: var(--pbg-admin-surface);
+    color: var(--pbg-admin-link);
+    border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-container .pagination > .active > :is(a,span) {
+    color: #fff;
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .alert-success {
+    background: var(--pbg-dark-success-bg); color: var(--pbg-dark-success-text); border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .alert-danger {
+    background: var(--pbg-dark-danger-bg); color: var(--pbg-dark-danger-text); border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .alert-warning {
+    background: var(--pbg-dark-warning-bg); color: var(--pbg-dark-warning-text); border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .alert-info {
+    background: var(--pbg-dark-info-bg); color: var(--pbg-dark-info-text); border-color: var(--pbg-admin-border);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .alert a:not(.btn) {
+    color: inherit;
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .has-error :is(.help-block,.control-label) {
+    color: var(--pbg-dark-danger-text);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .has-error .form-control {
+    border-color: var(--pbg-dark-danger-text);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .has-success .form-control {
+    border-color: var(--pbg-dark-success-text);
+}
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal,.probg-admin-navbar,.probg-admin-sidebar) :is(a,button,input,select,textarea,summary):focus-visible {
+    outline-color: var(--pbg-admin-link);
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-dashboard #core-infopanel_mye107 .core-mainpanel-link-icon:hover {
+    color: var(--pbg-admin-link-hover);
+}
+@media (max-width: 767px) {
+    .probg-scheme-control select { font-size: 16px; min-height: 44px; }
 }
