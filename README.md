@@ -1,5 +1,34 @@
 # ProBG Admin Theme
 
-Standalone administration theme for e107 CMS. No frontend design.
+Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-Development repository. Initial implementation will be reviewed via pull request.
+**Status:** 0.1.0-dev / Stage 1 proof of concept. Not for production.
+
+## Requirements
+
+- e107 build with custom admin theme selection and admin template overrides (upstream master API: `e_theme::hasAdminSide()`, `e107::getThemeInfo('admin')`, `e107::getCoreTemplate('admin', ..., 'admin')`).
+- Standard bundled `bootstrap3` theme and its administrative assets must remain installed.
+- PHP 8.3 or 8.4 (target test matrix).
+- Existing frontend theme remains active.
+
+Do not assume support from the e107 version number alone. Older builds may ignore the selected admin theme and fall back to bootstrap3.
+
+## Installation on a staging site
+
+1. Place this repository at `e107_themes/probg_admin/` (exact folder name).
+2. Clear the e107 theme cache and open Theme Manager.
+3. Select ProBG Admin Theme for the **administration only**, never as Site Theme. Choose the ProBG Light administrative stylesheet.
+4. Verify the public theme has not changed. Inspect the admin page for `probg-admin-container` and `probg-admin-navbar` and the local admin CSS.
+5. Follow the [manual smoke checklist](docs/TESTING.md). If any check fails, revert to the standard bootstrap3 admin theme.
+
+The mandatory `theme.php` is a discovery marker, not a frontend theme. Do not select this package for public pages.
+
+## Architecture
+
+The manifest declares admin-scoped assets only. `admin_theme.php` implements the native rendering contract, retains Bootstrap 3 classes and uses the installed core bootstrap3 administrative stylesheet. The admin template loads native defaults and decorates their markup; it does not duplicate navigation, permission logic or forms. No database changes, authentication overrides or external asset URLs.
+
+## Development
+
+Run `php tests/smoke.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4. These tests are not a substitute for an installed CMS and browser testing.
+
+See [roadmap](docs/ROADMAP.md) and [manual testing](docs/TESTING.md). GPL-3.0; see LICENSE. Administrative renderer behavior is based on upstream e107 Bootstrap 3 (copyright e107 Inc).

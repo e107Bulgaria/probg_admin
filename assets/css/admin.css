@@ -1,0 +1,61 @@
+/* Admin-only, additive skin; preserve Bootstrap 3 component semantics. */
+.probg-admin-container,
+.probg-admin-navbar {
+    --pbg-admin-primary: #2355a6;
+    --pbg-admin-border: #dce3ed;
+    --pbg-admin-surface: #fff;
+    --pbg-admin-bg: #f3f6fa;
+    --pbg-admin-text: #243248;
+    --pbg-admin-radius: 8px;
+}
+
+.probg-admin-container {
+    color: var(--pbg-admin-text);
+    background-color: var(--pbg-admin-bg);
+}
+.probg-admin-navbar.navbar-default {
+    background: var(--pbg-admin-surface);
+    border-color: var(--pbg-admin-border);
+    box-shadow: 0 1px 5px rgba(25, 45, 80, .09);
+}
+.probg-admin-container .probg-admin-panel {
+    border-radius: var(--pbg-admin-radius);
+    border-color: var(--pbg-admin-border);
+}
+.probg-admin-container .panel-heading {
+    border-top-left-radius: var(--pbg-admin-radius);
+    border-top-right-radius: var(--pbg-admin-radius);
+}
+.probg-admin-container .btn-primary {
+    background-color: var(--pbg-admin-primary);
+    border-color: var(--pbg-admin-primary);
+    color: #fff;
+}
+.probg-admin-container .btn-primary:hover,
+.probg-admin-container .btn-primary:focus {
+    background-color: #19427f;
+    border-color: #19427f;
+    color: #fff;
+}
+.probg-admin-container a:focus-visible,
+.probg-admin-container button:focus-visible,
+.probg-admin-navbar a:focus-visible,
+.probg-admin-navbar button:focus-visible {
+    outline: 2px solid #2355a6;
+    outline-offset: 2px;
+}
+.probg-admin-container .form-control,
+.probg-admin-container .btn {
+    border-radius: 5px;
+}
+.probg-admin-container .probg-admin-build {
+    color: #526179;
+}
+@media (max-width: 767px) {
+    .probg-admin-container .admin-main-content {
+        min-width: 0;
+    }
+    .probg-admin-container .table-responsive {
+        overflow-x: auto;
+    }
+}
