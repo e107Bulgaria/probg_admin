@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.3.0-dev / Stage 3 design system. Not for production.
+**Status:** 0.4.0-dev / Stage 4 dashboard. Not for production.
 
 ## Requirements
 
@@ -31,8 +31,12 @@ The manifest declares admin-scoped assets only. `admin_theme.php` implements the
 
 Scoped CSS tokens cover panels, tables, form controls, native buttons, tabs, pagination, alerts and the native admin modal. Native markup, editor scripts, plugin dialogs and Bootstrap 3 events remain unchanged. See [component guidelines](docs/DESIGN-SYSTEM.md).
 
+## Dashboard
+
+The normal admin home supports native infopanel and flexpanel widgets, personalized quick links, latest/status counters and existing update notices. This is a presentation layer only: e107 controls data, permissions, outbound update policy and preferences. Customization forms and native drag/drop areas remain intact. See [Dashboard](docs/DASHBOARD.md).
+
 ## Development
 
-Run `php tests/smoke.php` and `php tests/layout.php` and `php tests/design-system.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4. These tests are not a substitute for an installed CMS and browser testing.
+Run `php tests/smoke.php` and `php tests/layout.php` and `php tests/design-system.php` and `php tests/dashboard.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4. These tests are not a substitute for an installed CMS and browser testing.
 
 See [roadmap](docs/ROADMAP.md) and [manual testing](docs/TESTING.md). GPL-3.0; see LICENSE. Administrative renderer behavior is based on upstream e107 Bootstrap 3 (copyright e107 Inc).

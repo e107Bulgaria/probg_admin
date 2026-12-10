@@ -27,3 +27,13 @@ if (isset($ADMIN_TEMPLATE['modal']) && is_string($ADMIN_TEMPLATE['modal'])) {
         $ADMIN_TEMPLATE['modal']
     );
 }
+
+// Mark normal dashboard views only; never change the customization form.
+require_once dirname(__DIR__) . '/components/dashboard.php';
+$ADMIN_TEMPLATE = ProbgAdminDashboard::decorate(
+    $ADMIN_TEMPLATE,
+    defined('e_PAGE') ? e_PAGE : '',
+    $_GET['mode'] ?? '',
+    defined('ADMIN') && ADMIN,
+    defined('e_IFRAME') && e_IFRAME
+);

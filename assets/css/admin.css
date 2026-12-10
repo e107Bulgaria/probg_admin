@@ -498,3 +498,125 @@
         transition: none;
     }
 }
+
+/* Stage 4: native dashboard widgets, scoped to normal admin.php only.
+   No data queries, network requests or changes to draggable menu-area IDs. */
+.probg-admin-dashboard .probg-admin-panel {
+    margin-bottom: 16px;
+}
+.probg-admin-dashboard .probg-admin-panel > .panel-heading {
+    padding: 12px 14px;
+}
+.probg-admin-dashboard .probg-admin-panel > .panel-heading .panel-title {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+.probg-admin-dashboard .draggable-panels {
+    min-width: 0;
+}
+/* Do not override the selected native flexpanel layout or sort/drop behavior. */
+.probg-admin-dashboard #core-infopanel_mye107 > .left {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+    gap: 10px;
+    float: none;
+    width: 100%;
+    text-align: start;
+}
+.probg-admin-dashboard #core-infopanel_mye107 > .left > .core-mainpanel-block {
+    float: none;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+.probg-admin-dashboard #core-infopanel_mye107 .core-mainpanel-link-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 92px;
+    width: 100%;
+    height: 100%;
+    padding: 10px 6px;
+    margin: 0;
+    color: var(--pbg-admin-text);
+    background: var(--pbg-admin-surface);
+    border: 1px solid var(--pbg-admin-border);
+    border-radius: var(--pbg-admin-radius);
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.probg-admin-dashboard #core-infopanel_mye107 .core-mainpanel-link-icon:hover,
+.probg-admin-dashboard #core-infopanel_mye107 .core-mainpanel-link-icon:focus-visible {
+    color: var(--pbg-admin-primary-hover);
+    border-color: var(--pbg-admin-primary);
+    background: var(--pbg-admin-active);
+}
+.probg-admin-dashboard #core-infopanel_mye107 .core-mainpanel-link-text {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 100%;
+}
+/* Native latest/status entries already include permission-filtered links
+   and actual counts. Keep their badge classes and semantic status colors. */
+.probg-admin-dashboard :is(#e-latest, #e-status) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    margin: 0;
+    padding: 10px;
+    list-style: none;
+}
+.probg-admin-dashboard :is(#e-latest, #e-status) > .list-group-item {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--pbg-admin-border);
+    border-radius: var(--pbg-admin-control-radius);
+    background: var(--pbg-admin-surface);
+}
+.probg-admin-dashboard :is(#e-latest, #e-status) > .list-group-item > a {
+    display: block;
+    min-height: 44px;
+    padding: 11px 9px;
+    line-height: 1.6;
+    color: var(--pbg-admin-text);
+    overflow-wrap: anywhere;
+    border-radius: var(--pbg-admin-control-radius);
+}
+.probg-admin-dashboard :is(#e-latest, #e-status) > .list-group-item > a:hover,
+.probg-admin-dashboard :is(#e-latest, #e-status) > .list-group-item > a:focus-visible {
+    background: var(--pbg-admin-active);
+    color: var(--pbg-admin-primary-hover);
+}
+.probg-admin-dashboard :is(#e-latest, #e-status) > .list-group-item .badge {
+    font-variant-numeric: tabular-nums;
+    margin-inline-start: 4px;
+    white-space: nowrap;
+}
+.probg-admin-dashboard :is(.probg-dashboard-news, #e-addon-updates) .media-list {
+    margin-bottom: 0;
+}
+.probg-admin-dashboard :is(.probg-dashboard-news, #e-addon-updates) .media-list > .media + .media {
+    border-top: 1px solid var(--pbg-admin-border);
+    padding-top: 12px;
+}
+.probg-admin-dashboard :is(.probg-dashboard-news, #e-addon-updates) .media-body {
+    overflow-wrap: anywhere;
+}
+.probg-admin-dashboard .probg-dashboard-news .nav-tabs {
+    margin-bottom: 12px;
+}
+@media (max-width: 767px) {
+    .probg-admin-dashboard #core-infopanel_mye107 > .left {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+    }
+    .probg-admin-dashboard #core-infopanel_mye107 .core-mainpanel-link-icon {
+        min-height: 84px;
+    }
+}
