@@ -1054,10 +1054,8 @@ html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.
 }
 :is(.probg-admin-container,.probg-admin-modal) .btn-primary:hover,
 :is(.probg-admin-container,.probg-admin-modal) .btn-primary:focus {
-    background-color: var(--pbg-admin-primary-hover);
-    border-color: var(--pbg-admin-primary-hover);
-    background-color: color-mix(in srgb,var(--pbg-brand-primary,var(--pbg-admin-primary)) 78%,#000);
-    border-color: color-mix(in srgb,var(--pbg-brand-primary,var(--pbg-admin-primary)) 78%,#000);
+    background-color: var(--pbg-brand-hover,var(--pbg-admin-primary-hover));
+    border-color: var(--pbg-brand-hover,var(--pbg-admin-primary-hover));
 }
 @media (min-width: 1200px) {
     .probg-admin-shell {
