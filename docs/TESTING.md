@@ -52,3 +52,9 @@ Automated synthetic fixtures at 360, 390, 768 and 1440 CSS pixels in Chromium an
 - Inspect forms, table states, links, focus rings, badges, notices, dropdowns, modal, dashboard, editor and media manager on real CMS in both schemes. Third-party widgets can retain their own styling.
 - Check browser preference is scoped to the origin and public theme remains unchanged. Account-specific server-side persistence is not implemented.
 - Token contrast and synthetic browser tests do not certify WCAG or installed-CMS behavior.
+
+## Stage 7 — branding
+- Verify settings page is accessible only to the non-impersonating main administrator while ProBG Admin is active; deny guests, restricted admins, invalid CSRF and malformed POST.
+- Save each valid field and reload; confirm only the independent branding preference row changes, including when frontend theme is different.
+- Test local PNG/JPEG/WebP logo, missing file, unsafe names, contrast rejection, unsupported URL, reset to defaults, long BG/EN labels, mobile layout and both color modes.
+- Verify browser preference overrides site default. Test real e107 preference persistence, cache refresh, and no leakage into frontend. The automated tests are isolated and do not boot e107 or use its database.
