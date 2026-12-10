@@ -35,3 +35,13 @@
 - Test dashboard customization and saving preferences; no dashboard marker on customize, iframe or non-admin pages.
 - Test outbound update checks disabled/enabled in core; theme never initiates additional requests.
 - Check empty data, long translated labels, zero counts, many shortcuts, narrow mobile widths and 200% zoom.
+
+## Stage 5 — mobile
+Automated synthetic fixtures at 360, 390, 768 and 1440 CSS pixels in Chromium and WebKit verify the responsive shell, native details disclosure, local table scrolling and native-modal geometry. They do not load e107, Bootstrap JS or real plugin markup.
+
+- On an installed CMS: test widths 320, 360, 390, 768, 991 and 1200 px, iOS Safari and Android Chrome, portrait/landscape, 200% zoom.
+- Verify global menu, language, notifications, profile, logout and native dropdowns; the mobile header remains in normal flow only when global navigation relocation succeeded.
+- Verify list sorting, pagination, AJAX filtering, inline editing, batch actions and form submission. Wide tables must scroll locally; check action dropdowns/popovers are not clipped by the scroll container.
+- Check keyboard navigation, large labels and touch targets. Verify editor, media manager, native modal focus, Escape, file uploads, save and cancel.
+- Verify special Menu Manager/iframe views and plugin-specific dialogs retain their native layout. Those dialogs and unusual plugin markup may need separate integration fixes.
+- Verify desktop layout and frontend unchanged. No body-wide overflow hiding and no runtime DOM reparenting.
