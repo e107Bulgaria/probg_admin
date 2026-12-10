@@ -9,6 +9,8 @@ if (!defined('e107_INIT')) {
     exit;
 }
 
+require_once __DIR__ . '/components/dashboard.php';
+
 if (!defined('SEP')) {
     define('SEP', " <span class='fa fa-angle-double-right e-breadcrumb'></span> ");
 }
@@ -31,10 +33,12 @@ class probg_admin_admintheme implements e_theme_render
         $id = isset($data['uniqueId']) ? (string) $data['uniqueId'] : '';
         $idAttribute = $id !== '' ? ' id="' . htmlspecialchars($id, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"' : '';
 
+        $dashboardClass = ProbgAdminDashboard::panelClass($mode, $id);
+
         // e107 passes already-rendered, trusted caption and body HTML.
         // Never re-encode native form markup or mutate permission checks.
         if ($mode === 'core-infopanel_latest' || $mode === 'core-infopanel_status') {
-            echo '<div class="well probg-admin-panel"><div class="nav-header">' . $caption . '</div>' . $text . '</div>';
+            echo '<div class="well probg-admin-panel' . $dashboardClass . '"><div class="nav-header">' . $caption . '</div>' . $text . '</div>';
             return;
         }
 
@@ -56,23 +60,23 @@ class probg_admin_admintheme implements e_theme_render
         $heading = '<div class="panel-heading"><h3 class="panel-title">' . $caption . '</h3></div>';
         switch ($style) {
             case 'admin_menu':
-                echo '<div class="admin-menu admin-ui-nav-menu panel panel-default probg-admin-panel">' . $heading . $text . '</div>';
+                echo '<div class="admin-menu admin-ui-nav-menu panel panel-default probg-admin-panel' . $dashboardClass . '">' . $heading . $text . '</div>';
                 return;
             case 'lists':
-                echo '<div class="panel panel-default probg-admin-panel"' . $idAttribute . '>' . $heading . $text . '</div>';
+                echo '<div class="panel panel-default probg-admin-panel' . $dashboardClass . '"' . $idAttribute . '>' . $heading . $text . '</div>';
                 return;
             case 'warning':
             case 'flexpanel':
             case 'core-infopanel':
             case 'site_info':
                 $panelClass = $style === 'warning' ? 'panel-warning' : 'panel-default';
-                echo '<div class="panel ' . $panelClass . ' probg-admin-panel"' . $idAttribute . '>' . $heading . '<div class="panel-body">' . $text . '</div></div>';
+                echo '<div class="panel ' . $panelClass . ' probg-admin-panel' . $dashboardClass . '"' . $idAttribute . '>' . $heading . '<div class="panel-body">' . $text . '</div></div>';
                 return;
             case 'no_caption':
-                echo '<div class="block probg-admin-panel"><div class="block-text">' . $text . '</div></div>';
+                echo '<div class="block probg-admin-panel' . $dashboardClass . '"><div class="block-text">' . $text . '</div></div>';
                 return;
             default:
-                echo '<div class="block probg-admin-panel"><h4 class="caption">' . $caption . '</h4><div class="block-text">' . $text . '</div></div>';
+                echo '<div class="block probg-admin-panel' . $dashboardClass . '"><h4 class="caption">' . $caption . '</h4><div class="block-text">' . $text . '</div></div>';
         }
     }
 }

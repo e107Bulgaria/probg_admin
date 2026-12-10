@@ -27,3 +27,5 @@ jobs:
         run: php -d error_reporting=E_ALL tests/layout.php
       - name: Design system token and contrast checks
         run: php -d error_reporting=E_ALL tests/design-system.php
+      - name: Native dashboard contract checks
+        run: php -d error_reporting=E_ALL tests/dashboard.php

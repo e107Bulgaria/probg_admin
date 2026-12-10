@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0-dev — 2026-12-10
+- Scoped dashboard presentation for native infopanel and flexpanel.
+- Responsive quick-link cards and native latest/status counter rows.
+- Styling for available add-on update notices and e107 news.
+- Preserve native widget IDs, content, permissions and dashboard customization.
+- Add isolated dashboard contract tests and integration checklist.
+
 ## 0.3.0-dev — 2026-12-10
 - Scoped light design tokens and native admin component styles.
 - Panels, tables, controls, semantic buttons, tabs, pagination, alerts and core modal.
