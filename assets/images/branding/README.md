@@ -1,0 +1,1 @@
+Place a PNG, JPEG or WebP logo in this directory on the staging installation. Use a simple ASCII filename such as client-logo.webp. No SVG, remote URL, upload endpoint or PHP file is supported. Preserve client assets across updates.
