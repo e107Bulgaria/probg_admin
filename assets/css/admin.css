@@ -1065,3 +1065,47 @@ html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.
 @media (max-width: 767px) {
     .probg-brand-links .probg-brand-link { min-height: 44px; }
 }
+
+/* Stage 8: compatibility with native and legacy e_admin_ui forms.
+   Several ProBG modules ship td.input-group input { float:left; max-width:200px }.
+   Keep the table cell a cell; constrain ordinary fields, not editor internals. */
+:is(.probg-admin-container,.probg-admin-modal) table:is(.adminform,.adminlist) td.input-group {
+    display: table-cell;
+    width: auto;
+    min-width: 0;
+}
+:is(.probg-admin-container,.probg-admin-modal) table:is(.adminform,.adminlist) td.input-group > :is(input,textarea,select).form-control.input-xxlarge {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+}
+:is(.probg-admin-container,.probg-admin-modal) table:is(.adminform,.adminlist) td .input-group {
+    max-width: 100%;
+}
+:is(.probg-admin-container,.probg-admin-modal) table:is(.adminform,.adminlist) td :is(input,textarea,select).input-xxlarge {
+    width: 100%;
+    max-width: 100%;
+}
+:is(.probg-admin-container,.probg-admin-modal) .adminform .input-group-btn {
+    white-space: normal;
+}
+:is(.probg-admin-container,.probg-admin-modal) .adminform .input-group-btn > .btn {
+    max-width: 100%;
+}
+.probg-admin-iframe {
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px;
+    background: var(--pbg-admin-surface);
+}
+.probg-admin-iframe > .block-text { min-width: 0; max-width: 100%; }
+@media (max-width: 991px) {
+    .probg-admin-iframe :is(.table-responsive,.adminform) { max-width: 100%; }
+    :is(.probg-admin-container,.probg-admin-modal) .adminform .col-control {
+        min-width: 0;
+    }
+    :is(.probg-admin-container,.probg-admin-modal) .adminform td.input-group > input.form-control {
+        float: none;
+        max-width: 100%;
+    }
+}
