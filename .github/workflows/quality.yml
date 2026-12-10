@@ -29,3 +29,20 @@ jobs:
         run: php -d error_reporting=E_ALL tests/design-system.php
       - name: Native dashboard contract checks
         run: php -d error_reporting=E_ALL tests/dashboard.php
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Responsive CSS fixture tests
+        run: npx playwright test tests/browser/mobile.spec.cjs --browser=${{ matrix.browser }} --reporter=line
