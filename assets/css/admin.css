@@ -1,6 +1,20 @@
 /* Admin-only, additive skin; preserve Bootstrap 3 component semantics. */
 .probg-admin-container,
-.probg-admin-navbar {
+.probg-admin-navbar,
+.probg-admin-shell,
+.probg-admin-modal {
+    --pbg-admin-primary-hover: #19427f;
+    --pbg-admin-muted: #526179;
+    --pbg-admin-control-border: #8394aa;
+    --pbg-admin-subtle: #f5f7fb;
+    --pbg-admin-active: #e8effb;
+    --pbg-admin-danger: #a32135;
+    --pbg-admin-success: #166534;
+    --pbg-admin-warning: #80540b;
+    --pbg-admin-info: #075985;
+    --pbg-admin-font-size: 14px;
+    --pbg-admin-control-radius: 6px;
+    --pbg-admin-space: 12px;
     --pbg-admin-primary: #2355a6;
     --pbg-admin-border: #dce3ed;
     --pbg-admin-surface: #fff;
@@ -62,9 +76,9 @@
 
 /* Stage 2: global navigation shell. Local module panels retain native classes. */
 .probg-admin-shell {
-    --pbg-shell-border: #dce3ed;
-    --pbg-shell-text: #243248;
-    --pbg-shell-primary: #2355a6;
+    --pbg-shell-border: var(--pbg-admin-border);
+    --pbg-shell-text: var(--pbg-admin-text);
+    --pbg-shell-primary: var(--pbg-admin-primary);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -204,5 +218,283 @@
     .probg-admin-shell {
         display: block;
         padding: 0;
+    }
+}
+
+/* Stage 3 — Design system. Only native admin landmarks are styled.
+   Do not modify Bootstrap component markup, plugin JS, or editor internals. */
+.probg-admin-container,
+.probg-admin-modal {
+    font-size: var(--pbg-admin-font-size);
+    line-height: 1.5;
+}
+.probg-admin-container .probg-admin-panel,
+.probg-admin-container .panel-default {
+    background-color: var(--pbg-admin-surface);
+    color: var(--pbg-admin-text);
+    border: 1px solid var(--pbg-admin-border);
+    border-radius: var(--pbg-admin-radius);
+    box-shadow: 0 1px 3px rgba(25, 45, 80, .05);
+}
+.probg-admin-container .panel-default:hover {
+    color: var(--pbg-admin-text);
+}
+.probg-admin-container .panel-default > .panel-heading {
+    background-color: var(--pbg-admin-subtle);
+    border-color: var(--pbg-admin-border);
+    color: var(--pbg-admin-text);
+}
+.probg-admin-container .panel-title,
+.probg-admin-container .probg-admin-panel > .caption {
+    color: var(--pbg-admin-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.probg-admin-container .probg-admin-panel > .caption {
+    margin: 0;
+    padding: var(--pbg-admin-space) 16px;
+    border-bottom: 1px solid var(--pbg-admin-border);
+}
+.probg-admin-container .probg-admin-panel > .block-text {
+    padding: var(--pbg-admin-space);
+    min-width: 0;
+}
+.probg-admin-container .panel-default > .panel-footer {
+    background: var(--pbg-admin-subtle);
+    border-color: var(--pbg-admin-border);
+    color: var(--pbg-admin-text);
+}
+
+/* Tables retain native column sizing, sorting, selection and action groups. */
+.probg-admin-container :is(.table, .adminlist),
+.probg-admin-modal :is(.table, .adminlist) {
+    background: var(--pbg-admin-surface);
+    color: var(--pbg-admin-text);
+}
+.probg-admin-container :is(.table, .adminlist) > thead > tr > th,
+.probg-admin-modal :is(.table, .adminlist) > thead > tr > th {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-variant: normal;
+    font-weight: 600;
+    color: var(--pbg-admin-text);
+    background-color: var(--pbg-admin-subtle);
+    border-color: var(--pbg-admin-border);
+}
+.probg-admin-container .table > tbody > tr > td,
+.probg-admin-container .table > tbody > tr > th {
+    padding: 9px 12px;
+    border-color: var(--pbg-admin-border);
+    vertical-align: middle;
+}
+.probg-admin-container .table-striped > tbody > tr:nth-of-type(odd):not(.active):not(.success):not(.warning):not(.danger):not(.info) {
+    background-color: var(--pbg-admin-subtle);
+}
+.probg-admin-container .table-hover > tbody > tr:hover:not(.active):not(.success):not(.warning):not(.danger):not(.info) {
+    background-color: var(--pbg-admin-active);
+}
+.probg-admin-container .table-responsive,
+.probg-admin-modal .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.probg-admin-container .table th a,
+.probg-admin-container .table td a:not(.btn) {
+    color: var(--pbg-admin-primary);
+}
+.probg-admin-container td.options .admin-ui-option {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+/* Style actual form controls only; leave switches, Selectize and WYSIWYG
+   wrappers alone, including their dimensions and event handling. */
+.probg-admin-container :is(input, select, textarea).form-control,
+.probg-admin-modal :is(input, select, textarea).form-control {
+    color: var(--pbg-admin-text);
+    background-color: var(--pbg-admin-surface);
+    border-color: var(--pbg-admin-control-border);
+    border-radius: var(--pbg-admin-control-radius);
+    box-shadow: none;
+    max-width: 100%;
+}
+.probg-admin-container :is(input, textarea).form-control::placeholder,
+.probg-admin-modal :is(input, textarea).form-control::placeholder {
+    color: var(--pbg-admin-muted);
+    opacity: 1;
+}
+.probg-admin-container :is(input, select, textarea).form-control:focus,
+.probg-admin-modal :is(input, select, textarea).form-control:focus {
+    border-color: var(--pbg-admin-primary);
+    box-shadow: 0 0 0 2px var(--pbg-admin-active);
+}
+.probg-admin-container :is(input, select, textarea).form-control:is(:disabled, [readonly]),
+.probg-admin-modal :is(input, select, textarea).form-control:is(:disabled, [readonly]) {
+    background: var(--pbg-admin-subtle);
+    color: var(--pbg-admin-muted);
+    opacity: 1;
+}
+.probg-admin-container .has-error .form-control,
+.probg-admin-modal .has-error .form-control {
+    border-color: var(--pbg-admin-danger);
+}
+.probg-admin-container .has-success .form-control,
+.probg-admin-modal .has-success .form-control {
+    border-color: var(--pbg-admin-success);
+}
+.probg-admin-container .help-block,
+.probg-admin-modal .help-block {
+    color: var(--pbg-admin-muted);
+}
+.probg-admin-container .has-error :is(.help-block, .control-label),
+.probg-admin-modal .has-error :is(.help-block, .control-label) {
+    color: var(--pbg-admin-danger);
+}
+
+/* Semantic buttons: retain native groups, disabled and loading behavior. */
+.probg-admin-container .btn,
+.probg-admin-modal .btn {
+    font-weight: 500;
+    border-radius: var(--pbg-admin-control-radius);
+}
+.probg-admin-container .btn-group > .btn:not(:first-child):not(:last-child),
+.probg-admin-modal .btn-group > .btn:not(:first-child):not(:last-child) {
+    border-radius: 0;
+}
+.probg-admin-container .btn-group > .btn:first-child:not(:last-child),
+.probg-admin-modal .btn-group > .btn:first-child:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.probg-admin-container .btn-group > .btn:last-child:not(:first-child),
+.probg-admin-modal .btn-group > .btn:last-child:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.probg-admin-container .btn-default,
+.probg-admin-modal .btn-default {
+    background: var(--pbg-admin-surface);
+    border-color: var(--pbg-admin-control-border);
+    color: var(--pbg-admin-text);
+}
+.probg-admin-container .btn-default:hover:not(:disabled):not(.disabled),
+.probg-admin-modal .btn-default:hover:not(:disabled):not(.disabled) {
+    background: var(--pbg-admin-subtle);
+}
+.probg-admin-modal .btn-primary {
+    background: var(--pbg-admin-primary);
+    border-color: var(--pbg-admin-primary);
+    color: #fff;
+}
+.probg-admin-modal .btn-primary:hover,
+.probg-admin-modal .btn-primary:focus {
+    background: var(--pbg-admin-primary-hover);
+    border-color: var(--pbg-admin-primary-hover);
+}
+.probg-admin-container .btn-success,
+.probg-admin-modal .btn-success {
+    background: var(--pbg-admin-success);
+    border-color: var(--pbg-admin-success);
+    color: #fff;
+}
+.probg-admin-container .btn-danger,
+.probg-admin-modal .btn-danger {
+    background: var(--pbg-admin-danger);
+    border-color: var(--pbg-admin-danger);
+    color: #fff;
+}
+.probg-admin-container .btn-warning,
+.probg-admin-modal .btn-warning {
+    background: var(--pbg-admin-warning);
+    border-color: var(--pbg-admin-warning);
+    color: #fff;
+}
+.probg-admin-container .btn-info,
+.probg-admin-modal .btn-info {
+    background: var(--pbg-admin-info);
+    border-color: var(--pbg-admin-info);
+    color: #fff;
+}
+.probg-admin-container :is(.btn-success,.btn-danger,.btn-warning,.btn-info):hover:not(:disabled):not(.disabled),
+.probg-admin-modal :is(.btn-success,.btn-danger,.btn-warning,.btn-info):hover:not(:disabled):not(.disabled) {
+    filter: brightness(.9);
+}
+.probg-admin-container .nav-tabs {
+    border-color: var(--pbg-admin-border);
+}
+.probg-admin-container .nav-tabs > li > a {
+    color: var(--pbg-admin-muted);
+    border-radius: var(--pbg-admin-control-radius) var(--pbg-admin-control-radius) 0 0;
+}
+.probg-admin-container .nav-tabs > li.active > a,
+.probg-admin-container .nav-tabs > li.active > a:hover,
+.probg-admin-container .nav-tabs > li.active > a:focus {
+    color: var(--pbg-admin-primary);
+    background: var(--pbg-admin-surface);
+    border-color: var(--pbg-admin-border) var(--pbg-admin-border) transparent;
+    font-weight: 600;
+}
+.probg-admin-container .pagination > li > a {
+    color: var(--pbg-admin-primary);
+    border-color: var(--pbg-admin-border);
+}
+.probg-admin-container .pagination > .active > :is(a, span) {
+    background: var(--pbg-admin-primary);
+    border-color: var(--pbg-admin-primary);
+    color: #fff;
+}
+.probg-admin-container .pagination > .disabled > :is(a, span) {
+    color: var(--pbg-admin-muted);
+}
+
+/* Status colors use both native text/icon semantics and color. */
+.probg-admin-container .alert,
+.probg-admin-modal .alert {
+    border-radius: var(--pbg-admin-radius);
+}
+:is(.probg-admin-container,.probg-admin-modal) .alert-success {
+    background: #eaf6ed; color: var(--pbg-admin-success); border-color: #b7d9bf;
+}
+:is(.probg-admin-container,.probg-admin-modal) .alert-danger {
+    background: #fff0f1; color: var(--pbg-admin-danger); border-color: #edbdc5;
+}
+:is(.probg-admin-container,.probg-admin-modal) .alert-warning {
+    background: #fff6df; color: var(--pbg-admin-warning); border-color: #e5cf9e;
+}
+:is(.probg-admin-container,.probg-admin-modal) .alert-info {
+    background: #eaf5fb; color: var(--pbg-admin-info); border-color: #b8d7e8;
+}
+:is(.probg-admin-container,.probg-admin-modal) .alert :is(a, pre) {
+    color: inherit;
+}
+:is(.probg-admin-container,.probg-admin-modal) .alert a {
+    text-decoration: underline;
+}
+
+/* Scope modal geometry to the native #uiModal only; leave plugin dialogs alone. */
+#uiModal.probg-admin-modal {
+    min-width: 0;
+    width: auto;
+    left: 0;
+    right: 0;
+}
+#uiModal.probg-admin-modal .modal-content {
+    color: var(--pbg-admin-text);
+    background: var(--pbg-admin-surface);
+    border-radius: var(--pbg-admin-radius);
+    border-color: var(--pbg-admin-border);
+}
+#uiModal.probg-admin-modal :is(.modal-header,.modal-footer) {
+    border-color: var(--pbg-admin-border);
+}
+:is(.probg-admin-container,.probg-admin-modal) :is(a,button,input,select,textarea,summary):focus-visible {
+    outline: 2px solid var(--pbg-admin-primary);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .probg-admin-container :is(.admin-left-panel,.admin-right-panel,.sidebar-toggle,.panel-default) {
+        transition: none;
     }
 }

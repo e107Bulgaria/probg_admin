@@ -20,3 +20,10 @@
 - Test menu with many plugin entries, oversized dropdowns, non-main administrators, active categories, tab navigation and submenu links.
 - Check normal and flexpanel dashboard, Menu Manager (native layout), popup/iframe (native layout), printing and narrow tables. No duplicate or missing shortcode output.
 - Visual tests are pending on the actual CMS.
+
+## Stage 3 — design system
+- Check native table CRUD, sort, filter, pagination, selected rows, action groups and status colors.
+- Check normal, disabled, readonly, invalid and focused input fields, selects, textareas, switches, Selectize and WYSIWYG.
+- Check all button variants and hover/focus/active/disabled states, keyboard navigation, tabs and alerts.
+- Open and close the native UI modal; verify save, cancel, Escape, keyboard focus, media picker and plugin dialogs on desktop and mobile.
+- Check contrast and layout in actual browsers, including overridden plugin CSS, reduced motion and 200% zoom. Static token tests do not certify WCAG compliance.

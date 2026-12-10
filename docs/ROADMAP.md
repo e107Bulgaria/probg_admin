@@ -4,7 +4,7 @@
 
 1. Foundation – manifest, админ renderer, override на native admin template, CSS skin и изолирани тестове. Реалната инсталация остава за проверка.
 2. Layout – реализирана развойна основа: глобален sidebar, native header/footer, адаптивен layout и запазени shortcodes. Реалните браузърни тестове предстоят.
-3. Design system – локални CSS variables, бутони, форми, таблици, икони, съобщения; без принудително преминаване на Bootstrap 5.
+3. Design system – реализирани базови CSS tokens, бутони, форми, таблици, размери на action икони, табове, пагинация, съобщения и системен modal. Реалните браузърни тестове предстоят; SVG sprite и разширено брандиране остават за следващ етап.
 4. Dashboard – системни панели и информация от модулите.
 5. Настройки – светла/тъмна схема, индивидуално брандиране и BG/EN, ако e107 API поддържа съответния admin scope.
 6. Integration – core admin, ProBG modules, WYSIWYG, media manager, AJAX, permissions и mobile browsers.
