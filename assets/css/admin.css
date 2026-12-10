@@ -50,8 +50,8 @@
 }
 .probg-admin-container .btn-primary:hover,
 .probg-admin-container .btn-primary:focus {
-    background-color: var(--pbg-admin-link-hover);
-    border-color: var(--pbg-admin-link-hover);
+    background-color: var(--pbg-admin-primary-hover);
+    border-color: var(--pbg-admin-primary-hover);
     color: #fff;
 }
 .probg-admin-container a:focus-visible,
@@ -305,7 +305,7 @@
 }
 .probg-admin-container .table th a,
 .probg-admin-container .table td a:not(.btn) {
-    color: var(--pbg-admin-primary);
+    color: var(--pbg-admin-link);
 }
 .probg-admin-container td.options .admin-ui-option {
     font-size: 17px;
@@ -941,7 +941,7 @@ html[data-probg-admin-scheme="dark"] :is(.probg-admin-navbar,.probg-admin-contai
     color: var(--pbg-admin-link-hover);
     background: var(--pbg-admin-active);
 }
-html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) a:not(.btn):not(.label):not(.badge) {
+html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) a:not(.btn):not(.label):not(.badge):not(.dropdown-toggle) {
     color: var(--pbg-admin-link);
 }
 html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) a:not(.btn):hover {
@@ -964,7 +964,7 @@ html[data-probg-admin-scheme="dark"] .probg-admin-container .pagination > li:not
     color: var(--pbg-admin-link);
     border-color: var(--pbg-admin-border);
 }
-html[data-probg-admin-scheme="dark"] .probg-admin-container .pagination > .active > :is(a,span) {
+html[data-probg-admin-scheme="dark"] .probg-admin-container .pagination > .active > :is(a,span):not(.btn):not(.label):not(.badge) {
     color: #fff;
 }
 html[data-probg-admin-scheme="dark"] :is(.probg-admin-container,.probg-admin-modal) .alert-success {
@@ -1000,3 +1000,12 @@ html[data-probg-admin-scheme="dark"] .probg-admin-dashboard #core-infopanel_mye1
 @media (max-width: 767px) {
     .probg-scheme-control select { font-size: 16px; min-height: 44px; }
 }
+
+html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr:is(.success,.danger,.warning,.info,.active) > :is(td,th) {
+    background: var(--pbg-admin-subtle);
+    color: var(--pbg-admin-text);
+}
+html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.success > :is(td,th) { background: var(--pbg-dark-success-bg); }
+html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.danger > :is(td,th) { background: var(--pbg-dark-danger-bg); }
+html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.warning > :is(td,th) { background: var(--pbg-dark-warning-bg); }
+html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.info > :is(td,th) { background: var(--pbg-dark-info-bg); }
