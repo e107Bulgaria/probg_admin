@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.6.0-dev / Stage 6 color schemes. Not for production.
+**Status:** 0.7.0-dev / Stage 7 branding. Not for production.
 
 ## Requirements
 
@@ -43,8 +43,12 @@ The mobile-ready layout uses a normal-flow header on narrower screens, stacked n
 
 The administrative sidebar offers System, Light and Dark. System follows the operating-system/browser preference. Explicit selection is stored in localStorage per origin and browser, not in an e107 account or database. It may be shared by administrators using the same browser profile. With storage blocked, changes apply for the current page; without JavaScript, the light skin remains usable. The local script is registered only by the admin renderer. Special iframe and fallback layouts do not add a selector; third-party editor/dialog colors still need integration testing.
 
+## Branding settings
+
+Main administrators can open Theme settings in the ProBG sidebar. Settings use the independent e107 theme preference row `theme_probg_admin_branding`. The public theme is not modified. Site defaults are overridden by an explicitly selected browser scheme. Logo files must already exist in `assets/images/branding/`; no upload or arbitrary CSS editor is provided. See [branding](docs/BRANDING.md) for security and integration limits.
+
 ## Development
 
-Run `php tests/smoke.php` and `php tests/layout.php` and `php tests/design-system.php` and `php tests/dashboard.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4 and synthetic CSS fixture tests in Chromium and WebKit. These tests are not a substitute for an installed CMS and browser testing.
+Run `php tests/smoke.php` and `php tests/layout.php` and `php tests/design-system.php` and `php tests/dashboard.php` and `php tests/branding.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4 and synthetic CSS fixture tests in Chromium and WebKit. These tests are not a substitute for an installed CMS and browser testing.
 
 See [roadmap](docs/ROADMAP.md) and [manual testing](docs/TESTING.md). GPL-3.0; see LICENSE. Administrative renderer behavior is based on upstream e107 Bootstrap 3 (copyright e107 Inc).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-dev — 2026-12-10
+- Main-admin-only branding settings page with CSRF checks and separate e107 theme preference row.
+- Optional sidebar name and local raster logo, primary color, secondary accent, default scheme, sidebar width, font size and HTTPS support link.
+- Strict input validation and white-text contrast check; browser preference overrides site default.
+- Isolated validation and browser default-mode tests.
+
 ## 0.6.0-dev — 2026-12-10
 - Light, dark and system color preference with local browser storage.
 - Accessible Bulgarian/English selector in the administrative sidebar.

@@ -10,6 +10,7 @@ if (!defined('e107_INIT')) {
 }
 
 require_once __DIR__ . '/components/dashboard.php';
+require_once __DIR__ . '/components/branding.php';
 
 if (!defined('SEP')) {
     define('SEP', " <span class='fa fa-angle-double-right e-breadcrumb'></span> ");
@@ -27,6 +28,9 @@ class probg_admin_admintheme implements e_theme_render
     public function init()
     {
         // Native e107 owns authorization, navigation and form initialization.
+        if (defined('ADMIN') && ADMIN) {
+            e107::css('inline', ProbgAdminBranding::css(ProbgAdminBranding::read()));
+        }
     }
 
     public function tablestyle($caption, $text, $mode = '', $data = array())

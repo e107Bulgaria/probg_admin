@@ -46,3 +46,16 @@ test('blocked storage keeps switch usable', async ({page}) => {
     await page.getByLabel('Color scheme').selectOption('dark');
     await expect(page.locator('html')).toHaveAttribute('data-probg-admin-scheme','dark');
 });
+
+test('site default applies until explicit browser preference', async ({page}) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.route('https://probg-admin.test/branding', route => route.fulfill({ contentType: 'text/html', body:
+        '<html><body><aside data-probg-default-scheme="dark"><div hidden><label for="scheme">Color scheme</label><select id="scheme" data-probg-scheme-select><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div></aside></body></html>' }));
+    await page.goto('https://probg-admin.test/branding');
+    await page.addScriptTag({path: js});
+    await expect(page.locator('html')).toHaveAttribute('data-probg-admin-scheme','dark');
+    await page.getByLabel('Color scheme').selectOption('light');
+    await page.reload();
+    await page.addScriptTag({path: js});
+    await expect(page.locator('html')).toHaveAttribute('data-probg-admin-scheme','light');
+});
