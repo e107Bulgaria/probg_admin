@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.1 — 2026-12-10
+- Add an allowlisted, reproducible installation ZIP and SHA-256 checksum build.
+- Include illustrative Theme Manager preview PNG in the package.
+- Add read-only upstream source preflight and staging installation/upgrade/rollback instructions.
+- Beta only: real installed-CMS acceptance and a compatible e107 build remain mandatory.
+
 ## 0.9.0-dev — 2026-12-10
 - Harden branding endpoint (active supported theme, allowed methods, no-store, exact fields, redirect after save).
 - Validate actual local raster type, size, dimensions and canonical location; reject symlinks.
