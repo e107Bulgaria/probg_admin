@@ -54,6 +54,7 @@ check(strpos($html, 'nav-header') !== false, 'Dashboard mode');
 define('e_IFRAME', true);
 $html = rendered($renderer, 'Caption', 'Body', '', array());
 check(strpos($html, 'block-text') !== false && strpos($html, 'Caption') === false, 'Native iframe rendering');
+check(strpos($html, 'probg-admin-iframe probg-admin-container') !== false, 'Scope iframe theme without navigation');
 
 require $root . '/templates/admin_template.php';
 check(strpos($ADMIN_TEMPLATE['header'], 'probg-admin-navbar') !== false, 'Header marker');
