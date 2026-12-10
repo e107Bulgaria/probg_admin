@@ -18,6 +18,8 @@ if (!defined('SEP')) {
 // Preserve the standard e107 admin component and icon styles. Use the actual
 // installed theme URL, not a path relative to the selected ProBG theme.
 e107::css('url', e_THEME_ABS . 'bootstrap3/admin_style.css');
+// Load the local script in the admin header; it never depends on the public theme.
+e107::js('url', e_THEME_ABS . 'probg_admin/assets/js/color-scheme.js', null, 2);
 $no_core_css = true;
 
 class probg_admin_admintheme implements e_theme_render
