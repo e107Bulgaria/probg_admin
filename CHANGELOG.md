@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-dev — 2026-12-10
+- Harden branding endpoint (active supported theme, allowed methods, no-store, exact fields, redirect after save).
+- Validate actual local raster type, size, dimensions and canonical location; reject symlinks.
+- Keyboard skip link, focus and forced-colors styles; template idempotence.
+- CLI-only PHP tests, endpoint security fixture, asset budgets and browser keyboard test.
+- Document the official v2.3.14 compatibility blocker and installed-CMS release gates.
+
 ## 0.8.0-dev — 2026-12-10
 - Review 14 module administration entry points and six legacy stylesheets.
 - Fix common legacy input-group cell and wide input sizing within admin scope.
