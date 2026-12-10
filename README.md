@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.7.0-dev / Stage 7 branding. Not for production.
+**Status:** 0.8.0-dev / Stage 8 module compatibility. Not for production.
 
 ## Requirements
 
@@ -46,6 +46,10 @@ The administrative sidebar offers System, Light and Dark. System follows the ope
 ## Branding settings
 
 Main administrators can open Theme settings in the ProBG sidebar. Settings use the independent e107 theme preference row `theme_probg_admin_branding`. The public theme is not modified. Site defaults are overridden by an explicitly selected browser scheme. Logo files must already exist in `assets/images/branding/`; no upload or arbitrary CSS editor is provided. See [branding](docs/BRANDING.md) for security and integration limits.
+
+## Module integration
+
+The theme retains native e_admin_ui and legacy dispatcher contracts. Stage 8 adds scoped compatibility for common plugin form widths and native iframe content. See [module review and integration checklist](docs/MODULE-INTEGRATION.md). Source inspection and browser fixtures are not a real installed-CMS test.
 
 ## Development
 

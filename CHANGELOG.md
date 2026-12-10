@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0-dev — 2026-12-10
+- Review 14 module administration entry points and six legacy stylesheets.
+- Fix common legacy input-group cell and wide input sizing within admin scope.
+- Scope the iframe renderer without adding navigation or changing submitted data.
+- Add Chromium/WebKit regression fixtures and module integration checklist.
+
 ## 0.7.0-dev — 2026-12-10
 - Main-admin-only branding settings page with CSRF checks and separate e107 theme preference row.
 - Optional sidebar name and local raster logo, primary color, secondary accent, default scheme, sidebar width, font size and HTTPS support link.

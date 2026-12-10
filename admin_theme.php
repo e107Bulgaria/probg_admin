@@ -49,7 +49,7 @@ class probg_admin_admintheme implements e_theme_render
         }
 
         if (defined('e_IFRAME') && e_IFRAME) {
-            echo '<div class="block"><div class="block-text">' . $text . '</div></div>';
+            echo '<div class="block probg-admin-iframe probg-admin-container"><div class="block-text">' . $text . '</div></div>';
             return;
         }
 
