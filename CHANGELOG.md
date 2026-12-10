@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-dev — 2026-12-10
+- Light, dark and system color preference with local browser storage.
+- Accessible Bulgarian/English selector in the administrative sidebar.
+- Dark scoped components and semantic color contrast checks.
+- Browser tests for switching, persistence, system changes and blocked storage.
+
 ## 0.5.0-dev — 2026-12-10
 - Responsive header and stacked module panels on smaller viewports.
 - Local horizontal scrolling for native admin table containers, wrapping filters and pagination.
