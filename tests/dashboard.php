@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Isolated dashboard scope and native payload preservation tests.
 define('e107_INIT', true);
 define('e_THEME_ABS', '/e107_themes/');
