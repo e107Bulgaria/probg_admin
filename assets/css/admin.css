@@ -620,3 +620,240 @@
         min-height: 84px;
     }
 }
+
+/* Stage 5 — responsive admin; keep native markup and event handlers. */
+@media (max-width: 1100px) {
+    @supports selector(body:has(.probg-admin-mobile-ready)) {
+        body:has(.probg-admin-navbar.probg-admin-mobile-ready) {
+            padding-top: 0;
+            height: auto;
+            min-height: 100vh;
+        }
+        .probg-admin-navbar.probg-admin-mobile-ready {
+            position: static;
+            width: auto;
+            height: auto;
+            margin-bottom: 12px;
+        }
+        .probg-admin-navbar.probg-admin-mobile-ready > .container {
+            width: 100%;
+            max-width: 100%;
+        }
+        .probg-admin-navbar.probg-admin-mobile-ready .navbar-header {
+            float: none;
+            width: auto;
+            max-width: 100%;
+            margin-inline: 0;
+        }
+        .probg-admin-navbar.probg-admin-mobile-ready .navbar-header > .hidenavbig {
+            clear: both;
+        }
+        .probg-admin-navbar.probg-admin-mobile-ready .navbar-header > .hidenavbig::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+    }
+    .probg-admin-sidebar-menu > summary,
+    .probg-admin-sidebar ul.nav-admin.navbar-nav > li > a,
+    .probg-admin-sidebar ul.nav-admin .dropdown-menu > li > a {
+        min-height: 44px;
+    }
+}
+@media (max-width: 991px) {
+    .probg-admin-shell > .probg-admin-container > .row.is-table-row,
+    .probg-admin-shell .probg-admin-dashboard .row.row-flex {
+        display: block;
+    }
+    .probg-admin-shell > .probg-admin-container > .row.is-table-row > [class*="col-"],
+    .probg-admin-shell .probg-admin-dashboard .row.row-flex > [class*="col-"] {
+        display: block;
+        float: none;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+    .probg-admin-shell .admin-left-panel.toggled {
+        display: none;
+    }
+    .probg-admin-shell :is(.admin-main-content,.admin-right-panel,.block-text,.panel-body,fieldset),
+    .probg-admin-modal fieldset {
+        min-width: 0;
+        max-width: 100%;
+    }
+    /* Scroll native direct table parents without changing the table DOM.
+       Do not hide overflow on the body or remove columns. */
+    :is(.probg-admin-container,.probg-admin-modal) .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    @supports selector(fieldset:has(> table.adminlist)) {
+        :is(.probg-admin-container,.probg-admin-modal)
+            :is(fieldset,form,.block-text,.panel-body,div):has(> table:is(.adminlist,.adminform)):not(.table-responsive) {
+            min-width: 0;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+    }
+    .probg-admin-container .pagination {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+    .probg-admin-container .pagination > li > :is(a,span) {
+        float: none;
+        display: block;
+        min-width: 36px;
+        min-height: 36px;
+        margin: 0;
+        text-align: center;
+        border-radius: var(--pbg-admin-control-radius);
+    }
+    :is(.probg-admin-container,.probg-admin-modal) :is(.form-control,.selectize-control,.input-group) {
+        max-width: 100%;
+    }
+    .probg-admin-container :is(#admin-ui-list-filter,#admin-ui-list-batch) .form-inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        float: none;
+        min-width: 0;
+        max-width: 100%;
+    }
+    .probg-admin-container #admin-ui-list-search {
+        display: block;
+        flex: 1 1 220px;
+        min-width: 0;
+        margin: 0;
+    }
+    .probg-admin-container #admin-ui-list-search #searchquery {
+        float: none;
+        width: 100%;
+        max-width: 100%;
+    }
+    .probg-admin-container #admin-ui-list-filter .form-control.select.filter {
+        float: none;
+        width: auto;
+        max-width: 100%;
+    }
+    .probg-admin-container #admin-ui-list-filter .e-autocomplete {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+    .probg-admin-container #admin-ui-list-total-records {
+        padding-top: 8px;
+        text-align: start;
+    }
+    .probg-admin-container #admin-ui-list-batch {
+        float: none;
+        width: 100%;
+        padding: 10px 0;
+    }
+    .probg-admin-container .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .probg-admin-container .nav-tabs > li {
+        float: none;
+        max-width: 100%;
+    }
+    .probg-admin-container .nav-tabs > li > a {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    :is(.probg-admin-container,.probg-admin-modal) #core-core-media-list-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    }
+}
+@media (max-width: 767px) {
+    .probg-admin-shell {
+        padding-inline: 8px;
+        gap: 10px;
+    }
+    .probg-admin-shell > .probg-admin-container {
+        padding-inline: 10px;
+    }
+    .probg-admin-container .probg-admin-panel > :is(.block-text,.panel-body) {
+        padding: 10px;
+    }
+    /* 16px text helps avoid iOS Safari automatic zoom on ordinary fields. */
+    :is(.probg-admin-container,.probg-admin-modal) :is(input:not([type=hidden]),select,textarea).form-control {
+        font-size: 16px;
+    }
+    :is(.probg-admin-container,.probg-admin-modal) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select).form-control:not(.input-sm) {
+        min-height: 40px;
+    }
+    :is(.probg-admin-container,.probg-admin-modal) .buttons-bar .btn {
+        min-height: 44px;
+        max-width: 100%;
+        white-space: normal;
+    }
+    .probg-admin-container #admin-ui-list-search {
+        flex-basis: 100%;
+    }
+    .probg-admin-container #admin-ui-list-filter .form-control.select.filter {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    .probg-admin-container :is(#admin-ui-list-filter,#admin-ui-list-batch) .btn {
+        min-height: 40px;
+    }
+    .probg-admin-navbar.probg-admin-mobile-ready .navbar-nav .open .dropdown-menu {
+        max-width: 100%;
+        min-width: 0;
+        max-height: 65vh;
+        max-height: 65dvh;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+        bottom: auto;
+    }
+    .probg-admin-navbar.probg-admin-mobile-ready .navbar-nav .dropdown-menu > li > a {
+        white-space: normal;
+    }
+    .probg-admin-sidebar .navbar-nav .open .dropdown-menu {
+        position: static;
+        inset: auto;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+    /* Retain native Bootstrap modal behavior; resize only the core modal. */
+    #uiModal.probg-admin-modal,
+    #uiModal.probg-admin-modal.fade.in {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        overflow-y: auto;
+    }
+    #uiModal.probg-admin-modal .modal-dialog {
+        width: auto;
+        max-width: calc(100% - 16px);
+        margin: 8px auto;
+    }
+    #uiModal.probg-admin-modal .modal-body {
+        min-width: 0;
+        max-height: none;
+        overflow-wrap: anywhere;
+    }
+    #uiModal.probg-admin-modal .modal-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+    #uiModal.probg-admin-modal .modal-footer .btn {
+        margin: 0;
+        min-height: 44px;
+        max-width: 100%;
+        white-space: normal;
+    }
+    #uiModal.probg-admin-modal #media-select-container {
+        min-height: 0;
+        max-width: 100%;
+    }
+}
