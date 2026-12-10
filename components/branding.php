@@ -105,7 +105,11 @@ final class ProbgAdminBranding
     public static function css($input)
     {
         $p = self::normalize($input);
+        $hover = $p['primary'] === '#2355a6' ? '#19427f' : '#' . implode('', array_map(function ($v) {
+            return sprintf('%02x', (int) round(hexdec($v) * .78));
+        }, str_split(substr($p['primary'], 1), 2)));
         return ':root{--pbg-brand-primary:' . $p['primary']
+            . ';--pbg-brand-hover:' . $hover
             . ';--pbg-brand-secondary:' . $p['secondary']
             . ';--pbg-brand-sidebar:' . $p['sidebar'] . 'px'
             . ';--pbg-brand-font:' . $p['font'] . 'px}';
