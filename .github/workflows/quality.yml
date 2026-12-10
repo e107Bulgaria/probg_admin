@@ -29,6 +29,8 @@ jobs:
         run: php -d error_reporting=E_ALL tests/design-system.php
       - name: Native dashboard contract checks
         run: php -d error_reporting=E_ALL tests/dashboard.php
+      - name: Admin branding validation and permission contracts
+        run: php -d error_reporting=E_ALL tests/branding.php
   browser:
     runs-on: ubuntu-24.04
     strategy:
