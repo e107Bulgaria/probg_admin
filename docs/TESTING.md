@@ -45,3 +45,10 @@ Automated synthetic fixtures at 360, 390, 768 and 1440 CSS pixels in Chromium an
 - Check keyboard navigation, large labels and touch targets. Verify editor, media manager, native modal focus, Escape, file uploads, save and cancel.
 - Verify special Menu Manager/iframe views and plugin-specific dialogs retain their native layout. Those dialogs and unusual plugin markup may need separate integration fixes.
 - Verify desktop layout and frontend unchanged. No body-wide overflow hiding and no runtime DOM reparenting.
+
+## Stage 6 — color schemes
+- Verify light, dark and system modes, OS preference changes, reload, tab synchronization, blocked storage and disabled JavaScript.
+- Test both languages and the sidebar collapsed/expanded, normal and fallback layouts.
+- Inspect forms, table states, links, focus rings, badges, notices, dropdowns, modal, dashboard, editor and media manager on real CMS in both schemes. Third-party widgets can retain their own styling.
+- Check browser preference is scoped to the origin and public theme remains unchanged. Account-specific server-side persistence is not implemented.
+- Token contrast and synthetic browser tests do not certify WCAG or installed-CMS behavior.

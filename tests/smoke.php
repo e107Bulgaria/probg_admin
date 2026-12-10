@@ -10,6 +10,10 @@ interface e_theme_render {
 }
 class e107 {
     public static $styles = array();
+    public static $scripts = array();
+    public static function js($type, $path, $parm = null, $zone = null) {
+        self::$scripts[] = array($type, $path, $zone);
+    }
     public static function css($type, $path) {
         self::$styles[] = array($type, $path);
     }
@@ -30,6 +34,7 @@ require $root . '/theme.php';
 check(!class_exists('theme', false), 'No public renderer must be declared');
 require $root . '/admin_theme.php';
 check(e107::$styles === array(array('url', '/e107_themes/bootstrap3/admin_style.css')), 'Use the installed core admin CSS');
+check(e107::$scripts === array(array('url', '/e107_themes/probg_admin/assets/js/color-scheme.js', 2)), 'Use local admin script in header');
 check($no_core_css === true, 'Keep native Bootstrap 3 admin renderer flag');
 $renderer = new probg_admin_admintheme();
 $renderer->init();

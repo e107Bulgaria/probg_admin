@@ -37,3 +37,12 @@ $ADMIN_TEMPLATE = ProbgAdminDashboard::decorate(
     defined('ADMIN') && ADMIN,
     defined('e_IFRAME') && e_IFRAME
 );
+
+// The selector stays visible even when the global navigation is collapsed.
+require_once dirname(__DIR__) . '/components/color-scheme.php';
+if (!(defined('e_IFRAME') && e_IFRAME)) {
+    $ADMIN_TEMPLATE = ProbgAdminColorScheme::decorate(
+        $ADMIN_TEMPLATE,
+        defined('e_LANGUAGE') && e_LANGUAGE === 'Bulgarian'
+    );
+}

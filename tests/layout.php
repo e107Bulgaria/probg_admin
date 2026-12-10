@@ -53,3 +53,12 @@ check(shortcodes($unknownLayout['header']) === shortcodes($unknown['header']), '
 check(strpos($unknownLayout['footer'], '/.probg-admin-shell') === false, 'Fallback footer stays balanced');
 check(ProbgAdminLayout::decorate(array('nav' => array()), 'Navigation') === array('nav' => array()), 'Missing templates remain untouched');
 echo "ProBG Admin layout contract checks passed.\n";
+
+require_once dirname(__DIR__) . '/components/color-scheme.php';
+$scheme = ProbgAdminColorScheme::decorate($layout, true);
+check(strpos($scheme['header'], 'Цветова схема') !== false, 'Bulgarian scheme label');
+check(substr_count($scheme['header'], 'data-probg-scheme-select') === 1, 'One scheme selector');
+check(shortcodes($scheme['header']) === shortcodes($layout['header']), 'Scheme preserves native shortcodes');
+check(ProbgAdminColorScheme::decorate($scheme, false) === $scheme, 'Idempotent selector');
+check(ProbgAdminColorScheme::decorate($disabled, false) === $disabled, 'Unknown layout unchanged');
+check(strpos(ProbgAdminColorScheme::decorate($layout, false)['header'], 'Color scheme') !== false, 'English label');
