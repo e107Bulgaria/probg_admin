@@ -1109,3 +1109,40 @@ html[data-probg-admin-scheme="dark"] .probg-admin-container .table > tbody > tr.
         max-width: 100%;
     }
 }
+
+/* Stage 9 — accessible keyboard bypass. Native navigation remains untouched. */
+.probg-admin-skip {
+    position: fixed;
+    top: 8px;
+    inset-inline-start: 8px;
+    z-index: 1100;
+    max-width: calc(100% - 16px);
+    padding: 10px 14px;
+    color: #fff;
+    background: #19427f;
+    border-radius: 6px;
+    transform: translateY(calc(-100% - 16px));
+}
+.probg-admin-skip:focus {
+    transform: none;
+    color: #fff;
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    text-decoration: underline;
+}
+#probg-admin-main {
+    scroll-margin-top: 85px;
+}
+#probg-admin-main:focus-visible {
+    outline: 2px solid var(--pbg-admin-link);
+    outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+    #probg-admin-main { scroll-margin-top: 12px; }
+}
+@media (forced-colors: active) {
+    .probg-admin-skip { border: 2px solid ButtonText; }
+    :is(.probg-admin-container,.probg-admin-modal,.probg-admin-sidebar) :is(a,button,input,select,textarea,summary):focus-visible {
+        outline: 2px solid Highlight;
+    }
+}
