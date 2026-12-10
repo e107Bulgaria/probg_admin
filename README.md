@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.9.0-dev / Stage 9 hardening. Not for production.
+**Status:** 1.0.0-beta.1 / Stage 10 installation candidate. Not for production.
 
 ## Requirements
 
@@ -14,6 +14,8 @@ Standalone administration theme for e107 CMS. No frontend design, plugin or core
 **Compatibility blocker:** official e107 v2.3.14 calls the core admin template with overrides disabled. It does not support this theme's complete layout. The required API exists in inspected upstream master commit `8e098c9c378225c8e0d1685e8f28fe4a89684258`. Use a disposable staging installation of a compatible build only; do not force the theme on v2.3.14. See [audit](docs/TECHNICAL-AUDIT.md).
 
 ## Installation on a staging site
+
+Use the verified CI installation ZIP and follow the [beta installation, upgrade and rollback guide](docs/INSTALL-BETA.md). The archive excludes tests, development scripts and workflows.
 
 1. Place this repository at `e107_themes/probg_admin/` (exact folder name).
 2. Clear the e107 theme cache and open Theme Manager.
@@ -50,6 +52,10 @@ Main administrators can open Theme settings in the ProBG sidebar. Settings use t
 ## Module integration
 
 The theme retains native e_admin_ui and legacy dispatcher contracts. Stage 8 adds scoped compatibility for common plugin form widths and native iframe content. See [module review and integration checklist](docs/MODULE-INTEGRATION.md). Source inspection and browser fixtures are not a real installed-CMS test.
+
+## Packaging
+
+Install the pinned Playwright test dependency and Chromium as in CI, then run `node tools/preview.cjs preview.png` and `python3 tools/package.py --preview preview.png`. The preview is illustrative. The resulting ZIP and SHA-256 checksum are uploaded as a CI artifact, not a GitHub Release.
 
 ## Development
 
