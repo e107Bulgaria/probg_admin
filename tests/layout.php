@@ -1,0 +1,52 @@
+<?php
+// Template contract test with structural fixture; no real e107 boot.
+define('e107_INIT', true);
+require dirname(__DIR__) . '/components/layout.php';
+
+function check($condition, $message) {
+    if (!$condition) {
+        throw new RuntimeException($message);
+    }
+}
+function shortcodes($html) {
+    preg_match_all('/\{[A-Z_]+(?:=[^}]+)?\}/', $html, $matches);
+    sort($matches[0]);
+    return $matches[0];
+}
+
+$native = array(
+    'header' => '<div class="navbar navbar-default navbar-fixed-top"><div class="navbar-collapse collapse">{ADMIN_NAVIGATION=no-main}{ADMIN_NAVIGATION=enav_popover}{ADMIN_NAVIGATION=enav_logout}{ADMIN_NOTIFICATIONS}</div></div><div class="admin-container container-fluid {ADMIN_CONTAINER_LEGACY}"><div class="row"><div class="admin-left-panel">{ADMIN_MENU}{ADMIN_HELP}</div><div class="admin-right-panel"><div class="admin-main-content">',
+    'footer' => '</div><div class="admin-build">{ADMIN_SITEINFO=build}</div></div></div></div>',
+    'modal' => '<div id="uiModal">native</div>',
+    'nav' => array('start' => '<ul>'),
+);
+$label = 'Навигация & "Модули"';
+$layout = ProbgAdminLayout::decorate($native, $label);
+$header = $layout['header'];
+check(strpos($header, 'probg-admin-shell') !== false, 'Create layout shell');
+check(strpos($header, 'probg-admin-sidebar') < strpos($header, 'probg-admin-container'), 'Sidebar before content');
+check(strpos($header, '{ADMIN_NAVIGATION=no-main}') > strpos($header, '<nav aria-label='), 'Move native navigation to sidebar');
+check(strpos($header, '{ADMIN_NAVIGATION=enav_logout}') < strpos($header, 'probg-admin-shell'), 'Account navigation remains in header');
+check(strpos($header, 'Навигация &amp; &quot;Модули&quot;') !== false, 'Escape label');
+check(shortcodes($native['header']) === shortcodes($header), 'Preserve every native header shortcode exactly once');
+check(shortcodes($native['footer']) === shortcodes($layout['footer']), 'Preserve every native footer shortcode');
+check(substr($layout['footer'], -strlen('</div><!-- /.probg-admin-shell -->')) === '</div><!-- /.probg-admin-shell -->', 'Close shell after native footer');
+check($layout['nav'] === $native['nav'] && $layout['modal'] === $native['modal'], 'Leave native nav and modal templates untouched');
+
+$flex = $native;
+$flex['header'] = str_replace('<div class="admin-left-panel">{ADMIN_MENU}{ADMIN_HELP}</div><div class="admin-right-panel">', '<div class="col-sm-12">', $flex['header']);
+check(strpos(ProbgAdminLayout::decorate($flex, 'Navigation')['header'], 'probg-admin-sidebar') !== false, 'Flexpanel still has global navigation');
+
+$disabled = ProbgAdminLayout::decorate($native, 'Navigation', false);
+check(strpos($disabled['header'], 'probg-admin-shell') === false, 'Special page retains native layout');
+check(shortcodes($disabled['header']) === shortcodes($native['header']), 'Special page keeps navigation');
+check(strpos($disabled['footer'], '/.probg-admin-shell') === false, 'No unmatched closing wrapper');
+
+$unknown = $native;
+$unknown['header'] = str_replace('admin-container container-fluid', 'upstream-new-container', $unknown['header']);
+$unknownLayout = ProbgAdminLayout::decorate($unknown, 'Navigation');
+check(strpos($unknownLayout['header'], 'probg-admin-sidebar') === false, 'Fail closed on incompatible upstream markup');
+check(shortcodes($unknownLayout['header']) === shortcodes($unknown['header']), 'Never lose navigation on fallback');
+check(strpos($unknownLayout['footer'], '/.probg-admin-shell') === false, 'Fallback footer stays balanced');
+check(ProbgAdminLayout::decorate(array('nav' => array()), 'Navigation') === array('nav' => array()), 'Missing templates remain untouched');
+echo "ProBG Admin layout contract checks passed.\n";

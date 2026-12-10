@@ -1,6 +1,6 @@
 <?php
 /**
- * Preserve all core admin template keys and decorate the header/footer.
+ * Extend native admin templates without duplicating their shortcodes.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 if (!defined('e107_INIT')) {
@@ -9,14 +9,12 @@ if (!defined('e107_INIT')) {
 
 // Direct include avoids recursive getCoreTemplate('admin') resolution.
 require e_CORE . 'templates/admin_template.php';
+require_once dirname(__DIR__) . '/components/layout.php';
 
-if (isset($ADMIN_TEMPLATE['header']) && is_string($ADMIN_TEMPLATE['header'])) {
-    $ADMIN_TEMPLATE['header'] = str_replace(
-        array('class="navbar navbar-default navbar-fixed-top"', 'class="admin-container container-fluid'),
-        array('class="navbar navbar-default navbar-fixed-top probg-admin-navbar"', 'class="admin-container container-fluid probg-admin-container'),
-        $ADMIN_TEMPLATE['header']
-    );
-}
-if (isset($ADMIN_TEMPLATE['footer']) && is_string($ADMIN_TEMPLATE['footer'])) {
-    $ADMIN_TEMPLATE['footer'] = str_replace('class="admin-build"', 'class="admin-build probg-admin-build"', $ADMIN_TEMPLATE['footer']);
-}
+$probgNavLabel = defined('LAN_NAVIGATION') ? LAN_NAVIGATION
+    : ((defined('e_LANGUAGE') && e_LANGUAGE === 'Bulgarian') ? 'Навигация' : 'Navigation');
+$probgAllowSidebar = !(defined('e_IFRAME') && e_IFRAME)
+    && !(defined('e_PAGE') && e_PAGE === 'menus.php');
+
+$ADMIN_TEMPLATE = ProbgAdminLayout::decorate($ADMIN_TEMPLATE, $probgNavLabel, $probgAllowSidebar);
+unset($probgNavLabel, $probgAllowSidebar);

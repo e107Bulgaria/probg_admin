@@ -23,3 +23,5 @@ jobs:
         run: find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Isolated admin render and manifest checks
         run: php -d error_reporting=E_ALL tests/smoke.php
+      - name: Admin layout contract checks
+        run: php -d error_reporting=E_ALL tests/layout.php

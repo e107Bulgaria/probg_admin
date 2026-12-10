@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.1.0-dev / Stage 1 proof of concept. Not for production.
+**Status:** 0.2.0-dev / Stage 2 layout proof of concept. Not for production.
 
 ## Requirements
 
@@ -25,10 +25,10 @@ The mandatory `theme.php` is a discovery marker, not a frontend theme. Do not se
 
 ## Architecture
 
-The manifest declares admin-scoped assets only. `admin_theme.php` implements the native rendering contract, retains Bootstrap 3 classes and uses the installed core bootstrap3 administrative stylesheet. The admin template loads native defaults and decorates their markup; it does not duplicate navigation, permission logic or forms. No database changes, authentication overrides or external asset URLs.
+The manifest declares admin-scoped assets only. `admin_theme.php` implements the native rendering contract, retains Bootstrap 3 classes and uses the installed core bootstrap3 administrative stylesheet. The admin template loads native defaults and moves the existing global navigation shortcode to a responsive sidebar; the local module sidebar, account controls, notifications, permissions and native forms stay intact. On smaller screens the global menu is stacked and collapsible using native details/summary. Menu Manager, iframes and unfamiliar upstream template structures retain the native layout. No database changes, authentication overrides or external asset URLs.
 
 ## Development
 
-Run `php tests/smoke.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4. These tests are not a substitute for an installed CMS and browser testing.
+Run `php tests/smoke.php` and `php tests/layout.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4. These tests are not a substitute for an installed CMS and browser testing.
 
 See [roadmap](docs/ROADMAP.md) and [manual testing](docs/TESTING.md). GPL-3.0; see LICENSE. Administrative renderer behavior is based on upstream e107 Bootstrap 3 (copyright e107 Inc).
