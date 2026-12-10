@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-dev — 2026-12-10
+- Responsive header and stacked module panels on smaller viewports.
+- Local horizontal scrolling for native admin table containers, wrapping filters and pagination.
+- Touch-sized actions, iOS-friendly form font size and responsive native modal/media grid.
+- Browser fixture checks for Chromium and WebKit; preserve native markup and handlers.
+
 ## 0.4.0-dev — 2026-12-10
 - Scoped dashboard presentation for native infopanel and flexpanel.
 - Responsive quick-link cards and native latest/status counter rows.
