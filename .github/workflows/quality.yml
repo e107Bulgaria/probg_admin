@@ -52,3 +52,24 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Responsive CSS fixture tests
         run: npx playwright test tests/browser --browser=${{ matrix.browser }} --reporter=line
+      - name: Generate illustrative preview
+        if: matrix.browser == 'chromium'
+        run: node tools/preview.cjs preview.png
+      - name: Build and verify beta installation ZIP
+        if: matrix.browser == 'chromium'
+        run: |
+          python3 tools/package.py --preview preview.png
+          python3 tools/package.py --preview preview.png --output /tmp/probg-repeat
+          cmp dist/probg_admin-1.0.0-beta.1.zip /tmp/probg-repeat/probg_admin-1.0.0-beta.1.zip
+          cd dist
+          sha256sum -c probg_admin-1.0.0-beta.1.zip.sha256
+      - name: Upload beta installation artifact
+        if: matrix.browser == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: probg-admin-beta-installation
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
