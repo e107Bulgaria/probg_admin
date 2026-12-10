@@ -21,7 +21,8 @@ function ratio($a, $b) {
     $b = luminance($b);
     return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
 }
-preg_match_all('/(--pbg-admin-[a-z-]+):\s*(#[0-9a-f]{6})\s*;/i', $css, $matches);
+$lightCss = explode('/* DARK TOKENS:', $css, 2)[0];
+preg_match_all('/(--pbg-admin-[a-z-]+):\s*(#[0-9a-f]{6})\s*;/i', $lightCss, $matches);
 $tokens = array_combine($matches[1], $matches[2]);
 foreach (array('primary', 'primary-hover', 'text', 'muted', 'success', 'danger', 'warning', 'info') as $name) {
     $key = '--pbg-admin-' . $name;
@@ -37,4 +38,19 @@ foreach (array('.table', '.form-control', '.btn', '.nav-tabs', '.pagination', '.
 }
 check(!preg_match('/@import|url\s*\(/i', $css), 'No remote or imported assets');
 check(strpos($css, 'prefers-reduced-motion') !== false, 'Reduced motion support');
-echo "ProBG Admin design system token checks passed.\n";
+$darkCss = explode('/* DARK TOKENS:', $css, 2)[1];
+preg_match_all('/(--pbg-(?:admin|dark)-[a-z-]+):\s*(#[0-9a-f]{6})\s*;/i', $darkCss, $matches);
+$dark = array_combine($matches[1], $matches[2]);
+foreach (array('text','muted','link','link-hover') as $name) {
+    foreach (array('surface','bg','subtle','active') as $bg) {
+        check(ratio($dark['--pbg-admin-' . $name], $dark['--pbg-admin-' . $bg]) >= 4.5, 'Dark text contrast: ' . $name . ' / ' . $bg);
+    }
+}
+foreach (array('primary','primary-hover','success','danger','warning','info') as $name) {
+    check(ratio($dark['--pbg-admin-' . $name], '#ffffff') >= 4.5, 'Dark action contrast: ' . $name);
+}
+foreach (array('success','danger','warning','info') as $name) {
+    check(ratio($dark['--pbg-dark-' . $name . '-text'], $dark['--pbg-dark-' . $name . '-bg']) >= 4.5, 'Dark alert contrast: ' . $name);
+}
+check(ratio($dark['--pbg-admin-control-border'], $dark['--pbg-admin-surface']) >= 3, 'Dark control border contrast');
+echo "ProBG Admin light and dark token checks passed.\n";
