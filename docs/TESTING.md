@@ -61,3 +61,6 @@ Automated synthetic fixtures at 360, 390, 768 and 1440 CSS pixels in Chromium an
 
 ## Stage 8 — modules
 Follow [module integration](MODULE-INTEGRATION.md). Synthetic browser tests cover common legacy CSS, iframe styling, native form payload and frontend scope. All installed-CMS acceptance scenarios are pending.
+
+## Stage 9 — hardening
+Run the CLI-only endpoint fixture and asset-budget checks in addition to the prior tests. Verify the real e107 session, preference persistence, CSRF, permission emulation and HTTP response behavior on staging. Test keyboard bypass and native focus in both browsers. Follow [technical audit](TECHNICAL-AUDIT.md) before any stable release; do not test installation on unsupported v2.3.14.

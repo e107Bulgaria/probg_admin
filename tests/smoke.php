@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Isolated contract checks; does not boot e107 or connect to a database.
 define('e107_INIT', true);
 define('e_THEME_ABS', '/e107_themes/');

@@ -9,8 +9,17 @@ require_once __DIR__ . '/components/branding.php';
 // No settings writes through the public theme or an impersonated account.
 if (!defined('ADMIN') || !ADMIN || !ProbgAdminBranding::canManage(
     ADMIN, getperms('0'), (bool) e107::getUser()->getSessionDataAs()
-) || !defined('THEME') || basename(rtrim(THEME, '/\\')) !== ProbgAdminBranding::THEME) {
+) || !method_exists('e_theme', 'hasAdminSide') || e107::getThemeInfo('admin') !== ProbgAdminBranding::THEME
+    || !defined('THEME') || basename(rtrim(THEME, '/\\')) !== ProbgAdminBranding::THEME) {
     http_response_code(403);
+    exit;
+}
+header('Cache-Control: no-store');
+header('Referrer-Policy: same-origin');
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+if (!in_array($method, array('GET', 'POST'), true)) {
+    header('Allow: GET, POST');
+    http_response_code(405);
     exit;
 }
 $bg = defined('e_LANGUAGE') && e_LANGUAGE === 'Bulgarian';
@@ -19,8 +28,12 @@ $esc = array('ProbgAdminBranding', 'escape');
 $token = defined('e_TOKEN') ? e_TOKEN : '';
 $notice = '';
 $ok = false;
+if ($method === 'GET' && ($_GET['saved'] ?? '') === '1') {
+    $notice = $lan('Settings saved or unchanged.', 'Настройките са запазени или непроменени.');
+    $ok = true;
+}
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+if ($method === 'POST') {
     if (!ProbgAdminBranding::validToken($token, $_POST['e-token'] ?? null)) {
         http_response_code(403);
         exit;
@@ -31,7 +44,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         exit;
     }
     $values = ProbgAdminBranding::normalize($posted);
-    $invalid = false;
+    $invalid = count($posted) !== count(ProbgAdminBranding::defaults());
     foreach (ProbgAdminBranding::defaults() as $key => $default) {
         if (!isset($posted[$key]) || !is_string($posted[$key])
             || trim($posted[$key]) !== $values[$key]) {
@@ -46,8 +59,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         // Explicit values only; never merge arbitrary POST data.
         $result = $config->save(false);
         $ok = $result !== false;
-        $notice = $ok ? $lan('Settings saved or unchanged.', 'Настройките са запазени или непроменени.')
-            : $lan('Settings could not be saved.', 'Настройките не могат да бъдат запазени.');
+        if ($ok) {
+            // Reload the renderer and preferences; avoid duplicate POST on refresh.
+            header('Location: ' . e_THEME_ABS . 'probg_admin/branding_admin.php?saved=1', true, 303);
+            exit;
+        }
+        $notice = $lan('Settings could not be saved.', 'Настройките не могат да бъдат запазени.');
     }
 }
 $values = ProbgAdminBranding::read();
@@ -78,7 +95,7 @@ foreach ($fields as $key => $field) {
     } else {
         $text .= '<input class="form-control" type="' . $field[1] . '" id="' . $id . '" name="branding[' . $key . ']" value="' . $esc($values[$key]) . '">';
     }
-    if ($key === 'logo') $text .= '<p class="help-block">assets/images/branding/ — PNG, JPEG, WebP</p>';
+    if ($key === 'logo') $text .= '<p class="help-block">assets/images/branding/ — PNG, JPEG, WebP (2 MB, 2048 × 2048)</p>';
     $text .= '</div>';
 }
 $text .= '<div class="buttons-bar"><button type="submit" class="btn btn-primary"' . ($token === '' ? ' disabled' : '') . '>' . $lan('Save','Запази') . '</button></div></form>';

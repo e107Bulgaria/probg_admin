@@ -16,7 +16,8 @@ $probgNavLabel = defined('LAN_NAVIGATION') ? LAN_NAVIGATION
 $probgAllowSidebar = !(defined('e_IFRAME') && e_IFRAME)
     && !(defined('e_PAGE') && e_PAGE === 'menus.php');
 
-$ADMIN_TEMPLATE = ProbgAdminLayout::decorate($ADMIN_TEMPLATE, $probgNavLabel, $probgAllowSidebar);
+$ADMIN_TEMPLATE = ProbgAdminLayout::decorate($ADMIN_TEMPLATE, $probgNavLabel, $probgAllowSidebar,
+    (defined('e_LANGUAGE') && e_LANGUAGE === 'Bulgarian') ? 'Към основното съдържание' : 'Skip to content');
 unset($probgNavLabel, $probgAllowSidebar);
 
 // The native modal is outside the admin content wrapper; give it its own scope.

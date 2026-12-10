@@ -31,6 +31,10 @@ jobs:
         run: php -d error_reporting=E_ALL tests/dashboard.php
       - name: Admin branding validation and permission contracts
         run: php -d error_reporting=E_ALL tests/branding.php
+      - name: Branding endpoint security contracts
+        run: php -d error_reporting=E_ALL tests/branding-endpoint.php
+      - name: Admin asset budgets
+        run: php -d error_reporting=E_ALL tests/asset-budget.php
   browser:
     runs-on: ubuntu-24.04
     strategy:

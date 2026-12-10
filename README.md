@@ -2,7 +2,7 @@
 
 Standalone administration theme for e107 CMS. No frontend design, plugin or core patch.
 
-**Status:** 0.8.0-dev / Stage 8 module compatibility. Not for production.
+**Status:** 0.9.0-dev / Stage 9 hardening. Not for production.
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Standalone administration theme for e107 CMS. No frontend design, plugin or core
 - PHP 8.3 or 8.4 (target test matrix).
 - Existing frontend theme remains active.
 
-Do not assume support from the e107 version number alone. Older builds may ignore the selected admin theme and fall back to bootstrap3.
+**Compatibility blocker:** official e107 v2.3.14 calls the core admin template with overrides disabled. It does not support this theme's complete layout. The required API exists in inspected upstream master commit `8e098c9c378225c8e0d1685e8f28fe4a89684258`. Use a disposable staging installation of a compatible build only; do not force the theme on v2.3.14. See [audit](docs/TECHNICAL-AUDIT.md).
 
 ## Installation on a staging site
 
@@ -53,6 +53,6 @@ The theme retains native e_admin_ui and legacy dispatcher contracts. Stage 8 add
 
 ## Development
 
-Run `php tests/smoke.php` and `php tests/layout.php` and `php tests/design-system.php` and `php tests/dashboard.php` and `php tests/branding.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4 and synthetic CSS fixture tests in Chromium and WebKit. These tests are not a substitute for an installed CMS and browser testing.
+Run `php tests/smoke.php` and `php tests/layout.php` and `php tests/design-system.php` and `php tests/dashboard.php` and `php tests/branding.php` and `php tests/branding-endpoint.php` and `php tests/asset-budget.php` and lint all PHP files. CI covers isolated PHP smoke tests for 8.3/8.4 and synthetic CSS fixture tests in Chromium and WebKit. These tests are not a substitute for an installed CMS and browser testing.
 
 See [roadmap](docs/ROADMAP.md) and [manual testing](docs/TESTING.md). GPL-3.0; see LICENSE. Administrative renderer behavior is based on upstream e107 Bootstrap 3 (copyright e107 Inc).

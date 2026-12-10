@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 define('e107_INIT', true);
 require dirname(__DIR__) . '/components/branding.php';
 function check($condition, $message) {
@@ -38,3 +39,19 @@ check($render['footer'] === $native['footer'], 'Footer unchanged');
 check(strpos(ProbgAdminBranding::decorate($native,$good,'/theme/',false,false)['header'],'branding_admin.php') === false, 'No settings link for limited admin');
 check(ProbgAdminBranding::decorate(array('header'=>'unknown'),$good,'/theme/',true,true) === array('header'=>'unknown'), 'Unknown layout untouched');
 echo "ProBG Admin branding contract checks passed.\n";
+
+$dir = sys_get_temp_dir() . '/pbg-logo-test-' . bin2hex(random_bytes(6));
+mkdir($dir, 0700);
+try {
+    file_put_contents($dir . '/valid.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5sAAAAASUVORK5CYII='));
+    file_put_contents($dir . '/fake.png', 'not an image');
+    copy($dir . '/valid.png', $dir . '/mismatch.jpg');
+    symlink($dir . '/valid.png', $dir . '/alias.png');
+    check(ProbgAdminBranding::validLogo('valid.png', $dir), 'Valid raster image');
+    foreach (array('fake.png','mismatch.jpg','alias.png','../valid.png','missing.png') as $badLogo) {
+        check(!ProbgAdminBranding::validLogo($badLogo, $dir), 'Reject unsafe logo: ' . $badLogo);
+    }
+} finally {
+    foreach (glob($dir . '/*') as $file) unlink($file);
+    rmdir($dir);
+}
