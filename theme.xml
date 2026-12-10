@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<e107Theme name="ProBG Admin Theme" version="0.1.0-dev" date="2026-12-10" compatibility="2.3">
+    <author name="ProBG Web Studio" url="https://probg.com" />
+    <summary>Standalone administrative theme for e107</summary>
+    <description>Admin-only proof of concept. Requires the e107 custom admin theme API. Do not activate as a public site theme.</description>
+    <category>generic</category>
+    <libraries>
+        <library name="bootstrap" version="3" scope="admin,wysiwyg" />
+        <library name="fontawesome" version="6" scope="admin,wysiwyg" />
+        <library name="bootstrap.editable" scope="admin" />
+    </libraries>
+    <stylesheets>
+        <css file="assets/css/admin.css" name="ProBG Light" scope="admin" />
+    </stylesheets>
+</e107Theme>
